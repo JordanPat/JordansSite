@@ -3,46 +3,20 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "@testing-library/jest-dom": "^6.4.2",
-    "@testing-library/react": "^14.2.1",
-    "@testing-library/user-event": "^14.5.2",
-    "@types/babel__traverse": "7.20.5",
-    "@types/jest": "^29.5.12",
-    "@types/react-router-dom": "5.3.3",
     "bootstrap": "^5.3.3",
-    "firebase": "^10.14.1",
     "react": "^18.2.0",
     "react-bootstrap": "^2.10.1",
     "react-dom": "^18.2.0",
-    "react-router-dom": "^7.18.4",
-    "react-scripts": "5.0.1",
-    "typescript": "^5.4.2"
+    "react-router-dom": "^7.18.4"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
+    "start": "vite",
+    "build": "tsc && vite build",
     "deploy": "yarn build && npx firebase-tools@13 deploy -P live --only hosting:jordanportfoliosite",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "test": "vitest run",
+    "preview": "vite preview"
   },
-  "eslintConfig": {
-    "extends": "react-app"
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
-  },
-  "description": "This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).",
-  "main": "/src/index.js",
-  "devDependencies": {},
+  "description": "Personal portfolio and resume site",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/JordanPat/JordansSite.git"
@@ -55,18 +29,20 @@
   "bugs": {
     "url": "https://github.com/JordanPat/JordansSite/issues"
   },
-  "resolutions": {
-    "@grpc/grpc-js": "^1.13.7",
-    "@tootallnate/once": "^2.0.1",
-    "serialize-javascript": "^7.0.5",
-    "underscore": "^1.13.8",
-    "undici": "^6.29.1",
-    "uuid": "^11.1.1",
-    "websocket-driver": "^0.8.3"
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
   },
-  "jest": {
-    "moduleNameMapper": {
-      "^react-router/dom$": "<rootDir>/node_modules/react-router/dist/development/dom-export.js"
-    }
+  "devDependencies": {
+    "@testing-library/dom": "^9",
+    "@testing-library/jest-dom": "~6.9",
+    "@testing-library/react": "^14",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "@vitejs/plugin-react": "^6",
+    "jsdom": "^26",
+    "typescript": "~5.9",
+    "vite": "^8",
+    "vitest": "^4"
   }
 }
