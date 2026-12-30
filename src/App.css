@@ -1,38 +1,69 @@
-.App {
-  text-align: center;
+.resume {
+  max-width: 56rem;
+  padding-top: 2rem;
+  padding-bottom: 3rem;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.contact,
+.resume nav {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
 }
 
-.App-link {
-  color: #61dafb;
+header .btn {
+  margin-bottom: 1rem;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.resume nav {
+  border-top: 1px solid #dee2e6;
+  border-bottom: 1px solid #dee2e6;
+  padding: 0.5rem 0;
+}
+
+.resume-section {
+  margin-top: 2rem;
+}
+
+.resume h3 {
+  font-size: 1.1rem;
+}
+
+.dates {
+  color: #6c757d;
+  margin-bottom: 0.25rem;
+}
+
+.project-image {
+  width: 100%;
+  height: 14rem;
+  object-fit: contain;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
   }
-  to {
-    transform: rotate(360deg);
+
+  .resume {
+    max-width: none;
+    padding: 0;
+    font-size: 10.5pt;
+  }
+
+  .resume a {
+    color: inherit;
+  }
+
+  .resume article,
+  .resume .card {
+    break-inside: avoid;
+  }
+
+  /* One column on paper. */
+  .resume .row > * {
+    width: 100%;
   }
 }
