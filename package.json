@@ -10,19 +10,18 @@
     "@types/jest": "^29.5.12",
     "@types/react-router-dom": "5.3.3",
     "bootstrap": "^5.3.3",
-    "firebase": "^10.8.1",
-    "firebase-cli": "^1.2.0",
+    "firebase": "^10.14.1",
     "react": "^18.2.0",
     "react-bootstrap": "^2.10.1",
     "react-dom": "^18.2.0",
-    "react-router-dom": "^6.22.3",
+    "react-router-dom": "^7.18.4",
     "react-scripts": "5.0.1",
     "typescript": "^5.4.2"
   },
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
-    "deploy": "yarn build && firebase deploy --only hosting",
+    "deploy": "yarn build && npx firebase-tools@13 deploy -P live --only hosting:jordanportfoliosite",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
@@ -55,5 +54,19 @@
   "license": "ISC",
   "bugs": {
     "url": "https://github.com/JordanPat/JordansSite/issues"
+  },
+  "resolutions": {
+    "@grpc/grpc-js": "^1.13.7",
+    "@tootallnate/once": "^2.0.1",
+    "serialize-javascript": "^7.0.5",
+    "underscore": "^1.13.8",
+    "undici": "^6.29.1",
+    "uuid": "^11.1.1",
+    "websocket-driver": "^0.8.3"
+  },
+  "jest": {
+    "moduleNameMapper": {
+      "^react-router/dom$": "<rootDir>/node_modules/react-router/dist/development/dom-export.js"
+    }
   }
 }

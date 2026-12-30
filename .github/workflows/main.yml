@@ -1,9 +1,14 @@
+# Production: push to master publishes the live site.
+# Staging lives in staging.yml (push to dev).
 name: Firebase Deploy
 
 on:
   push:
     branches:
     - master
+
+permissions:
+  contents: read
 
 jobs:
   firebase-deploy:
@@ -22,6 +27,8 @@ jobs:
         run: yarn test --watchAll=false
       - name: Build
         run: yarn build
+        env:
+          REACT_APP_GA_ID: ${{ secrets.GA_MEASUREMENT_ID }}
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@v2
         with:

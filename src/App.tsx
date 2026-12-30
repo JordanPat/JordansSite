@@ -4,26 +4,10 @@ import { Container, Row, Col } from 'react-bootstrap';
 
 import { Route, Routes } from 'react-router-dom';
 
-import firebase from 'firebase/compat/app';
-import { getAnalytics } from 'firebase/analytics'
 import Navigation from './components/Navigation';
 import Home from './pages/Home';
 import CV from './pages/CV';
 import Contact from './pages/Contact';
-
-const firebaseConfig = {
-  apiKey: "AIzaSyB7DSoBZ0mJKDr0Xcurau3e2NRogO_ixzk",
-  authDomain: "reactjs-portfolio-63b55.firebaseapp.com",
-  databaseURL: "https://reactjs-portfolio-63b55.firebaseio.com",
-  projectId: "reactjs-portfolio-63b55",
-  storageBucket: "reactjs-portfolio-63b55.appspot.com",
-  messagingSenderId: "872272415846",
-  appId: "1:872272415846:web:afc4a93fb1af53f4cb71a7",
-  measurementId: "G-W501E0HH51"
-};
-
-const app = firebase.initializeApp(firebaseConfig);
-getAnalytics(app);
 
 const App: React.FC = () => {
   return (
