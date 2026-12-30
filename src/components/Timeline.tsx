@@ -1,0 +1,45 @@
+import React, { useState } from 'react';
+import { experience, Role } from '../data/resume';
+import { highlightClass } from './highlight';
+
+const Entry: React.FC<{ role: Role; selected: string | null; startOpen: boolean }> = ({
+  role,
+  selected,
+  startOpen,
+}) => {
+  const [open, setOpen] = useState(startOpen);
+
+  return (
+    <li className={`timeline-entry ${highlightClass(role.tags, selected)}`}>
+      <h3>
+        <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
+          {role.company} | {role.title}
+        </button>
+      </h3>
+      <p className="muted">{role.dates}</p>
+      {open && (
+        <ul>
+          {role.bullets.map((bullet) => (
+            <li key={bullet}>{bullet}</li>
+          ))}
+        </ul>
+      )}
+      <p className="tags">{role.tags.join(' · ')}</p>
+    </li>
+  );
+};
+
+const Timeline: React.FC<{ selected: string | null }> = ({ selected }) => (
+  <ol className="timeline">
+    {experience.map((role, index) => (
+      <Entry
+        key={role.company + role.title}
+        role={role}
+        selected={selected}
+        startOpen={index === 0}
+      />
+    ))}
+  </ol>
+);
+
+export default Timeline;

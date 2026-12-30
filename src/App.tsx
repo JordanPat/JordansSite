@@ -1,98 +1,101 @@
-import React from 'react';
-import { Card, Carousel, Container, Row, Col } from 'react-bootstrap';
+import React, { Suspense, lazy, useState } from 'react';
+import { Container } from 'react-bootstrap';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './App.css';
-import { education, experience, profile, projects, skills, speaking } from './data/resume';
+import FullResume from './components/FullResume';
+import Projects from './components/Projects';
+import Section from './components/Section';
+import SkillFilter from './components/SkillFilter';
+import ThemeToggle from './components/ThemeToggle';
+import Timeline from './components/Timeline';
+import { education, highlights, profile, speaking } from './data/resume';
 
-const sections = ['Experience', 'Projects', 'Skills', 'Speaking', 'Education'];
+// Downloaded only if a visitor chooses to play.
+const AirHockey = lazy(() => import('./game/AirHockey'));
 
-const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
-  <section id={title.toLowerCase()} className="resume-section">
-    <h2>{title}</h2>
-    {children}
-  </section>
-);
+const links = [
+  ['skills', 'Skills'],
+  ['experience', 'Experience'],
+  ['projects', 'Projects'],
+  ['play', 'Play'],
+  ['resume', 'Resume'],
+  ['speaking', 'Speaking'],
+  ['education', 'Education'],
+];
 
 // A single page: every path renders it, so old /pages/... links keep working.
-const App: React.FC = () => (
-  <Container className="resume">
-    <header>
-      <h1>{profile.name}</h1>
-      <p className="lead">{profile.headline}</p>
-      <ul className="contact">
-        <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
-        <li><a href={profile.linkedin}>LinkedIn</a></li>
-        <li><a href={profile.github}>GitHub</a></li>
-      </ul>
-      <button type="button" className="btn btn-primary no-print" onClick={() => window.print()}>
-        Save as PDF
-      </button>
-      <p>{profile.summary}</p>
-    </header>
+const App: React.FC = () => {
+  const [skill, setSkill] = useState<string | null>(null);
+  const [playing, setPlaying] = useState(false);
 
-    <nav className="no-print">
-      {sections.map((title) => (
-        <a key={title} href={`#${title.toLowerCase()}`}>{title}</a>
-      ))}
-    </nav>
+  return (
+    <Container className="site">
+      <header className="hero">
+        <div className="hero-top">
+          <h1>{profile.name}</h1>
+          <ThemeToggle />
+        </div>
+        <p className="lead">{profile.headline}</p>
+        <ul className="contact">
+          <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+          <li><a href={profile.linkedin}>LinkedIn</a></li>
+          <li><a href={profile.github}>GitHub</a></li>
+        </ul>
+        <p>{profile.summary}</p>
+        <ul className="highlights">
+          {highlights.map(({ value, label }) => (
+            <li key={value}>
+              <strong>{value}</strong>
+              <span>{label}</span>
+            </li>
+          ))}
+        </ul>
+      </header>
 
-    <main>
-      <Section title="Experience">
-        {experience.map((role) => (
-          <article key={role.company + role.title}>
-            <h3>{role.company} | {role.title}</h3>
-            <p className="dates">{role.dates}</p>
-            <ul>{role.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
-          </article>
+      <nav className="site-nav">
+        {links.map(([id, title]) => (
+          <a key={id} href={`#${id}`}>{title}</a>
         ))}
-      </Section>
+      </nav>
 
-      <Section title="Projects">
-        <Row xs={1} md={2} className="g-3">
-          {projects.map((project) => (
-            <Col key={project.title}>
-              <Card className="h-100">
-                {project.images && (
-                  <Carousel className="no-print" interval={null}>
-                    {project.images.map((image) => (
-                      <Carousel.Item key={image}>
-                        <img src={image} alt={project.title} className="project-image" />
-                      </Carousel.Item>
-                    ))}
-                  </Carousel>
-                )}
-                <Card.Body>
-                  <h3>{project.title}</h3>
-                  <p>{project.description}</p>
-                  {project.link && <a href={project.link}>View on GitHub</a>}
-                </Card.Body>
-              </Card>
-            </Col>
-          ))}
-        </Row>
-      </Section>
-
-      <Section title="Skills">
-        <dl>
-          {skills.map(({ group, items }) => (
-            <React.Fragment key={group}>
-              <dt>{group}</dt>
-              <dd>{items}</dd>
-            </React.Fragment>
-          ))}
-        </dl>
-      </Section>
-
-      <Section title="Speaking">
-        <h3>{speaking.title}</h3>
-        <p>{speaking.detail}</p>
-      </Section>
-
-      <Section title="Education">
-        <ul>{education.map((entry) => <li key={entry}>{entry}</li>)}</ul>
-      </Section>
-    </main>
-  </Container>
-);
+      <main>
+        <Section id="skills" title="Skills">
+          <SkillFilter selected={skill} onSelect={setSkill} />
+        </Section>
+        <Section id="experience" title="Experience">
+          <Timeline selected={skill} />
+        </Section>
+        <Section id="projects" title="Projects">
+          <Projects selected={skill} />
+        </Section>
+        <Section id="play" title="Play: Air Hockey">
+          <p>
+            A browser game inspired by my air hockey project. The opponent here follows simple rules
+            that predict the puck’s path; it is not the trained agent. First to 7 wins, and a puck held in one half for 7 seconds is served again.
+          </p>
+          {playing ? (
+            <Suspense fallback={<p>Loading…</p>}>
+              <AirHockey />
+            </Suspense>
+          ) : (
+            <button type="button" className="btn btn-primary" onClick={() => setPlaying(true)}>
+              Play
+            </button>
+          )}
+        </Section>
+        <Section id="resume" title="Full Resume">
+          <FullResume />
+        </Section>
+        <Section id="speaking" title="Speaking">
+          <h3>{speaking.title}</h3>
+          <p>{speaking.detail}</p>
+        </Section>
+        <Section id="education" title="Education">
+          <ul>{education.map((entry) => <li key={entry}>{entry}</li>)}</ul>
+        </Section>
+      </main>
+    </Container>
+  );
+};
 
 export default App;
