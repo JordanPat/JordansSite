@@ -9,14 +9,14 @@
  * makes the destination an explicit, per-environment setting.
  *
  * The committed default is the previously-used ID, so behaviour is
- * unchanged until REACT_APP_GA_ID is set. Point it at a stream on
+ * unchanged until VITE_GA_ID is set. Point it at a stream on
  * `jordanportfoliosite` when you create one.
  *
  * Route changes are NOT tracked manually. GA4's "Enhanced measurement"
  * collects page_view on history events by default, which already covers
  * react-router navigation — sending our own would double-count.
  */
-const MEASUREMENT_ID = process.env.REACT_APP_GA_ID ?? 'G-W501E0HH51';
+const MEASUREMENT_ID = import.meta.env.VITE_GA_ID ?? 'G-W501E0HH51';
 
 declare global {
   interface Window {
@@ -30,7 +30,7 @@ let initialized = false;
 export function initAnalytics(): void {
   if (!MEASUREMENT_ID) return;
   // Never report localhost traffic into the real property.
-  if (process.env.NODE_ENV !== 'production') return;
+  if (!import.meta.env.PROD) return;
   // StrictMode double-invokes effects; only ever inject the tag once.
   if (initialized) return;
   initialized = true;
