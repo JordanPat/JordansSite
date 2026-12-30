@@ -11,10 +11,7 @@
  * The committed default is the previously-used ID, so behaviour is
  * unchanged until VITE_GA_ID is set. Point it at a stream on
  * `jordanportfoliosite` when you create one.
- *
- * Route changes are NOT tracked manually. GA4's "Enhanced measurement"
- * collects page_view on history events by default, which already covers
- * react-router navigation — sending our own would double-count.
+
  */
 const MEASUREMENT_ID = import.meta.env.VITE_GA_ID ?? 'G-W501E0HH51';
 

@@ -1,0 +1,136 @@
+// All resume text lives here, so updating the CV doesn't mean editing layout.
+// This repo and site are public: no phone numbers, references or internal employer details.
+import siteImages from '../siteImages.json';
+
+export const profile = {
+  name: 'Jordan P. Barrilleaux',
+  headline: 'AI/ML Engineer | Agentic Systems | Data & ML Infrastructure',
+  email: 'Jordanpbarrilleaux@gmail.com',
+  github: 'https://github.com/JordanPat',
+  linkedin: 'https://www.linkedin.com/in/jordan-barrilleaux-engineer',
+  summary:
+    'AI/ML engineer with 10 years across software, data and ML engineering. Lead engineer on an agentic AI platform, now in alpha, built for a governed environment where people review what agents produce. Point of contact for agentic AI on a ~150-person program and manager of 3 engineers. MS in Computer Science, Data Science concentration.',
+};
+
+export const skills = [
+  { group: 'Agentic AI', items: 'LangGraph, Amazon Bedrock (Claude, Nova), Model Context Protocol (MCP), LiteLLM, CrewAI, agent evaluation, human-in-the-loop design, Claude Code' },
+  { group: 'ML', items: 'NLP (NER, entity resolution), SparkNLP, clustering, supervised learning, scikit-learn; working knowledge of PyTorch, TensorFlow and reinforcement learning' },
+  { group: 'Data', items: 'Databricks, Apache Spark, Airflow, Kafka, FastAPI, dbt' },
+  { group: 'Cloud and DevOps', items: 'AWS (ECS Fargate, Lambda, RDS, IAM, Secrets Manager, CloudWatch), Terraform, Docker, OpenShift, Helm, GitLab CI/CD, GitHub Actions' },
+  { group: 'Languages', items: 'Python, SQL, Scala, TypeScript, JavaScript, C++' },
+];
+
+export interface Role {
+  company: string;
+  title: string;
+  dates: string;
+  bullets: string[];
+}
+
+export const experience: Role[] = [
+  {
+    company: 'Booz Allen Hamilton',
+    title: 'Lead Data Scientist (previously Lead Data Engineer)',
+    dates: 'October 2025 – Present',
+    bullets: [
+      'Lead engineer on a multi-agent LangGraph system on Amazon Bedrock that turns tickets into researched design pages, story breakdowns and code commits for human review. Released in alpha and used in PI planning, with mostly positive early results on time saved.',
+      'Built MCP servers for issue tracking, wiki, source control and cloud services, and gave each agent role a restricted list of tools.',
+      'Designed a fail-closed dry-run mode that intercepts agent writes and logs each one as an auditable event.',
+      'Deployed a LiteLLM model gateway on ECS Fargate with Terraform for usage and spend tracking, published reusable GitLab CI/CD templates and added type-check, pre-commit and test gates.',
+      'Authored architecture decision records and most of the platform’s automated tests, and codified guardrails for AI-assisted development.',
+      'Drove acceptance of an indexing data model refactor that in pre-production tests shrank the index and sped up ingestion with no query-latency regression. Direct modernization across Scala, Python, Spark and Databricks pipelines.',
+      'Owned a production NER pipeline (PySpark, SparkNLP) processing several million records.',
+      'Manage 3 direct reports in software and data science, and provide technical direction and code review across the wider team.',
+    ],
+  },
+  {
+    company: 'Astrion',
+    title: 'Data Engineer / Data Scientist',
+    dates: 'April 2024 – October 2025',
+    bullets: [
+      'Led a 3-engineer data engineering team through architectural changes and the integration of ML into existing pipelines.',
+      'Delivered a 50x ingest speedup on a high-volume data source, unblocking downstream analytics.',
+      'Architected and deployed a microservices-based ETL platform on Apache Airflow, ingesting from multiple distinct data sources.',
+      'Applied clustering and supervised learning to cross-source entity resolution and data correlation.',
+      'Built low-latency FastAPI retrieval services and optimized relational and graph database performance.',
+      'Established TDD practices and a modular test suite for internal Python libraries and ETL components.',
+    ],
+  },
+  {
+    company: 'Lockheed Martin',
+    title: 'Full Stack Engineer',
+    dates: 'June 2021 – April 2024',
+    bullets: [
+      'Deployed and configured cloud-based services with OpenShift, Helm and Docker in a regulated production environment.',
+      'Built an API testing suite supporting CI/CD-driven deployment and configuration validation.',
+      'Implemented Apache Kafka data streaming across distributed network nodes.',
+    ],
+  },
+  {
+    company: 'Lockheed Martin',
+    title: 'Software Engineer',
+    dates: 'June 2019 – April 2021',
+    bullets: [
+      'Developed authentication and messaging components in Java supporting contract delivery.',
+      'Served as scrum master for system-level integration, coordinating with architects and customers.',
+    ],
+  },
+  {
+    company: 'Dynetics',
+    title: 'Reverse Engineer',
+    dates: 'July 2018 – June 2019',
+    bullets: ['Built a cyber threat detection UI in Unity and aerospace models in C++.'],
+  },
+  {
+    company: 'Vertiv',
+    title: 'Firmware Engineer',
+    dates: 'May 2016 – May 2017',
+    bullets: ['Led an intern team building a C++ business dashboard, and integrated IoT sensors for data center monitoring.'],
+  },
+];
+
+export const speaking = {
+  title: 'Trust Lives in the Harness: Enabling Agentic AI in Regulated Environments',
+  detail: 'Co-presenter, AI Huntsville 2027 AI Symposium (upcoming, January 2027)',
+};
+
+export const education = [
+  'M.S., Computer Science, Data Science Concentration, University of Alabama in Huntsville',
+  'B.S., Computer Engineering, University of Alabama in Huntsville',
+];
+
+export interface Project {
+  title: string;
+  description: string;
+  link?: string;
+  images?: string[];
+}
+
+export const projects: Project[] = [
+  {
+    title: 'Reinforcement Learning Air Hockey Player',
+    description: 'Agent trained in OpenAI Gym with vision-based state representation (OpenCV, PyTorch/TensorFlow).',
+    link: 'https://github.com/ChargerAirHockey?tab=repositories',
+    images: siteImages.mlAirHockey,
+  },
+  {
+    title: 'Cell Culture Image Classification',
+    description: 'PyTorch and OpenCV computer vision pipeline for biological imagery.',
+  },
+  {
+    title: 'DSP Instrument Tuner',
+    description: 'FFT-based pitch detection and spectrum analysis (NumPy).',
+  },
+  {
+    title: 'Cross-Platform Timer App',
+    description: 'React Native and Firebase.',
+    link: 'https://github.com/JordanPat/twoTapTimer',
+    images: siteImages.twoTapTimer,
+  },
+  {
+    title: 'Pillow Fluffer 2000',
+    description: 'Game built with C#, Unity and Maya.',
+    link: 'https://github.com/JordanPat/pillow_fluffer_2000',
+    images: siteImages.pillowFluffer,
+  },
+];
