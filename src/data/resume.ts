@@ -24,6 +24,7 @@ export interface Role {
   company: string;
   title: string;
   dates: string;
+  tags: string[];
   bullets: string[];
 }
 
@@ -32,6 +33,7 @@ export const experience: Role[] = [
     company: 'Booz Allen Hamilton',
     title: 'Lead Data Scientist (previously Lead Data Engineer)',
     dates: 'October 2025 – Present',
+    tags: ['LangGraph', 'Amazon Bedrock', 'MCP', 'Python', 'AWS', 'Terraform', 'CI/CD', 'Apache Spark', 'Databricks', 'Scala', 'NLP'],
     bullets: [
       'Lead engineer on a multi-agent LangGraph system on Amazon Bedrock that turns tickets into researched design pages, story breakdowns and code commits for human review. Released in alpha and used in PI planning, with mostly positive early results on time saved.',
       'Built MCP servers for issue tracking, wiki, source control and cloud services, and gave each agent role a restricted list of tools.',
@@ -47,6 +49,7 @@ export const experience: Role[] = [
     company: 'Astrion',
     title: 'Data Engineer / Data Scientist',
     dates: 'April 2024 – October 2025',
+    tags: ['Python', 'Airflow', 'FastAPI', 'Machine Learning'],
     bullets: [
       'Led a 3-engineer data engineering team through architectural changes and the integration of ML into existing pipelines.',
       'Delivered a 50x ingest speedup on a high-volume data source, unblocking downstream analytics.',
@@ -60,6 +63,7 @@ export const experience: Role[] = [
     company: 'Lockheed Martin',
     title: 'Full Stack Engineer',
     dates: 'June 2021 – April 2024',
+    tags: ['Docker', 'OpenShift', 'Helm', 'CI/CD', 'Kafka'],
     bullets: [
       'Deployed and configured cloud-based services with OpenShift, Helm and Docker in a regulated production environment.',
       'Built an API testing suite supporting CI/CD-driven deployment and configuration validation.',
@@ -70,6 +74,7 @@ export const experience: Role[] = [
     company: 'Lockheed Martin',
     title: 'Software Engineer',
     dates: 'June 2019 – April 2021',
+    tags: ['Java'],
     bullets: [
       'Developed authentication and messaging components in Java supporting contract delivery.',
       'Served as scrum master for system-level integration, coordinating with architects and customers.',
@@ -79,12 +84,14 @@ export const experience: Role[] = [
     company: 'Dynetics',
     title: 'Reverse Engineer',
     dates: 'July 2018 – June 2019',
+    tags: ['Unity', 'C++'],
     bullets: ['Built a cyber threat detection UI in Unity and aerospace models in C++.'],
   },
   {
     company: 'Vertiv',
     title: 'Firmware Engineer',
     dates: 'May 2016 – May 2017',
+    tags: ['C++', 'IoT'],
     bullets: ['Led an intern team building a C++ business dashboard, and integrated IoT sensors for data center monitoring.'],
   },
 ];
@@ -102,6 +109,8 @@ export const education = [
 export interface Project {
   title: string;
   description: string;
+  tags: string[];
+  details?: string[];
   link?: string;
   images?: string[];
 }
@@ -110,27 +119,43 @@ export const projects: Project[] = [
   {
     title: 'Reinforcement Learning Air Hockey Player',
     description: 'Agent trained in OpenAI Gym with vision-based state representation (OpenCV, PyTorch/TensorFlow).',
+    tags: ['Machine Learning', 'Python', 'OpenCV', 'PyTorch', 'TensorFlow'],
+    details: ['Machine learning paddle arm using TensorFlow in Python', 'PID controlled opponent paddle', 'Puck tracking using OpenCV computer vision', 'Arduino controlled servo system'],
     link: 'https://github.com/ChargerAirHockey?tab=repositories',
     images: siteImages.mlAirHockey,
   },
   {
     title: 'Cell Culture Image Classification',
     description: 'PyTorch and OpenCV computer vision pipeline for biological imagery.',
+    tags: ['Machine Learning', 'Python', 'PyTorch', 'OpenCV'],
   },
   {
     title: 'DSP Instrument Tuner',
     description: 'FFT-based pitch detection and spectrum analysis (NumPy).',
+    tags: ['Python'],
   },
   {
     title: 'Cross-Platform Timer App',
     description: 'React Native and Firebase.',
+    tags: ['React Native'],
+    details: ['Start a timer in as little as 2 taps'],
     link: 'https://github.com/JordanPat/twoTapTimer',
     images: siteImages.twoTapTimer,
   },
   {
     title: 'Pillow Fluffer 2000',
     description: 'Game built with C#, Unity and Maya.',
+    tags: ['Unity'],
     link: 'https://github.com/JordanPat/pillow_fluffer_2000',
     images: siteImages.pillowFluffer,
   },
+];
+
+export const resumeDoc =
+  'https://docs.google.com/document/d/e/2PACX-1vT_KO1q3L_Pd7GvuF7nQeYnNuwBa4GQAWeyLYhzHqUqgvOphz8zAahEZta7JMgtXP0I_tyJv1_96MFT/pub';
+
+export const highlights = [
+  { value: '10 years', label: 'software, data and ML engineering' },
+  { value: 'Agentic AI', label: 'lead engineer on a multi-agent platform' },
+  { value: 'MS', label: 'Computer Science, Data Science' },
 ];
