@@ -22,18 +22,34 @@ test('highlights the roles that used a skill', () => {
   expect(getByRole('button', { name: /Astrion/ }).closest('li')).toHaveClass('is-dimmed');
 });
 
-test('shows the published Google Doc on request', () => {
-  const { getByRole, queryByTitle } = render(<App />);
-  expect(queryByTitle('Resume')).not.toBeInTheDocument();
-  fireEvent.click(getByRole('button', { name: 'Show resume' }));
-  expect(queryByTitle('Resume')).toHaveAttribute('src', expect.stringContaining('docs.google.com'));
+const open = (hash: string) => {
+  window.history.replaceState(null, '', `/${hash}`);
+  return render(<App />);
+};
+
+afterEach(() => window.history.replaceState(null, '', '/'));
+
+test('the Resume tab shows the published Google Doc', () => {
+  const { getByTitle, getByRole, queryByRole } = open('#resume');
+  expect(getByTitle('Resume')).toHaveAttribute('src', expect.stringContaining('docs.google.com'));
+  expect(getByRole('link', { name: 'Resume' })).toHaveAttribute('aria-current', 'page');
+  expect(queryByRole('heading', { name: 'Experience' })).not.toBeInTheDocument();
 });
 
-test('loads the game on request', async () => {
+test('switches tabs when the hash changes', async () => {
+  const { findByTitle } = open('');
+  window.location.hash = '#resume';
+  expect(await findByTitle('Resume')).toBeInTheDocument();
+});
+
+test('old resume links open the Resume tab', () => {
+  expect(open('pages/CV').getByTitle('Resume')).toBeInTheDocument();
+});
+
+test('the Game tab loads the table', async () => {
   // jsdom has no canvas; the game skips drawing without a context.
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
-  const { getByRole, findByLabelText } = render(<App />);
-  fireEvent.click(getByRole('button', { name: 'Play' }));
+  const { findByLabelText } = open('#game');
   expect(await findByLabelText(/air hockey table/i)).toBeInTheDocument();
 });
 
