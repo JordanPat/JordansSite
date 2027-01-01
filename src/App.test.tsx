@@ -51,6 +51,7 @@ test('the Game tab loads the table', async () => {
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
   const { findByLabelText } = open('#game');
   expect(await findByLabelText(/air hockey table/i)).toBeInTheDocument();
+  expect(await findByLabelText('Your stats')).toBeInTheDocument();
 });
 
 test('does not publish phone numbers or references', () => {

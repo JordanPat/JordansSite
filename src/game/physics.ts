@@ -29,6 +29,11 @@ export interface State {
   held: number;
 }
 
+export type GameEvent =
+  | { type: 'hit' }
+  | { type: 'goal'; scorer: 'player' | 'cpu'; x: number }
+  | { type: 'reserve' };
+
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
 const body = (x: number, y: number): Body => ({ x, y, vx: 0, vy: 0 });
@@ -96,7 +101,7 @@ function collide(puck: Body, paddle: Body) {
   const dy = puck.y - paddle.y;
   const distance = Math.hypot(dx, dy);
   const reach = PUCK_R + PADDLE_R;
-  if (distance >= reach) return;
+  if (distance >= reach) return false;
   const nx = distance === 0 ? 0 : dx / distance;
   const ny = distance === 0 ? 1 : dy / distance;
   puck.x = paddle.x + nx * reach;
@@ -106,6 +111,7 @@ function collide(puck: Body, paddle: Body) {
     puck.vx -= 1.9 * closing * nx;
     puck.vy -= 1.9 * closing * ny;
   }
+  return closing < 0;
 }
 
 function bounceOffWalls(puck: Body) {
@@ -131,9 +137,10 @@ function separate(paddle: Body, puck: Body) {
   paddle.y = puck.y + (dy / distance) * reach;
 }
 
-/** Advance the game by dt seconds. Mutates state. */
+/** Advance the game by dt seconds. Mutates state and reports what happened. */
 export function step(state: State, target: { x: number; y: number }, difficulty: Difficulty, dt: number) {
-  if (winner(state)) return;
+  const events: GameEvent[] = [];
+  if (winner(state)) return events;
   const { puck, player, cpu, score } = state;
 
   movePaddle(player, target.x, target.y, false, 1400, dt);
@@ -147,7 +154,7 @@ export function step(state: State, target: { x: number; y: number }, difficulty:
   puck.x += puck.vx * dt;
   puck.y += puck.vy * dt;
 
-  collide(puck, player);
+  if (collide(puck, player)) events.push({ type: 'hit' });
   collide(puck, cpu);
   const speed = Math.hypot(puck.vx, puck.vy);
   if (speed > MAX_PUCK_SPEED) {
@@ -160,9 +167,11 @@ export function step(state: State, target: { x: number; y: number }, difficulty:
 
   if (puck.y < -PUCK_R) {
     score.player += 1;
+    events.push({ type: 'goal', scorer: 'player', x: puck.x });
     state.puck = serve(false);
   } else if (puck.y > HEIGHT + PUCK_R) {
     score.cpu += 1;
+    events.push({ type: 'goal', scorer: 'cpu', x: puck.x });
     state.puck = serve(true);
   }
 
@@ -171,5 +180,7 @@ export function step(state: State, target: { x: number; y: number }, difficulty:
   if (state.held > SHOT_CLOCK) {
     state.puck = serve(onPlayerSide);
     state.held = 0;
+    events.push({ type: 'reserve' });
   }
+  return events;
 }

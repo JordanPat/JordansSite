@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   Difficulty, GOAL_W, HEIGHT, PADDLE_R, PUCK_R, State, WIDTH, newGame, predictX, step, winner,
 } from './physics';
+import Insights from './Insights';
+import { Input, Recorder, loadMatches, resetData } from './stats';
 
 const DT = 1 / 120;
 
@@ -49,6 +51,37 @@ const AirHockey: React.FC = () => {
   const [difficulty, setDifficulty] = useState<Difficulty>('medium');
   const [showPrediction, setShowPrediction] = useState(false);
   const [score, setScore] = useState({ player: 0, cpu: 0 });
+  const [matches, setMatches] = useState(loadMatches);
+  const recorder = useRef(new Recorder());
+  const input = useRef<Input>('mouse');
+  const level = useRef(difficulty);
+  level.current = difficulty;
+
+  // Reads only refs, so it is safe to call from listeners set up once.
+  const saveMatch = () => {
+    const saved = recorder.current.save({
+      difficulty: level.current,
+      input: input.current,
+      completed: winner(game.current) !== null,
+      score: game.current.score,
+    });
+    if (saved) setMatches(loadMatches());
+  };
+
+  const restart = () => {
+    saveMatch();
+    recorder.current = new Recorder();
+    game.current = newGame();
+  };
+
+  // Leaving the tab or closing the page ends the match in progress.
+  useEffect(() => {
+    window.addEventListener('pagehide', restart);
+    return () => {
+      window.removeEventListener('pagehide', restart);
+      saveMatch();
+    };
+  }, []);
 
   useEffect(() => {
     const ctx = canvas.current?.getContext('2d');
@@ -60,7 +93,11 @@ const AirHockey: React.FC = () => {
       // Cap the catch-up so returning to a background tab doesn't skip ahead.
       pending += Math.min((now - last) / 1000, 0.05);
       last = now;
-      for (; pending >= DT; pending -= DT) step(game.current, target.current, difficulty, DT);
+      for (; pending >= DT; pending -= DT) {
+        const events = step(game.current, target.current, difficulty, DT);
+        recorder.current.tick(events, game.current.player, showPrediction, DT);
+        if (winner(game.current)) saveMatch();
+      }
       draw(ctx, game.current, showPrediction);
       const { player, cpu } = game.current.score;
       setScore((old) => (old.player === player && old.cpu === cpu ? old : { player, cpu }));
@@ -71,6 +108,7 @@ const AirHockey: React.FC = () => {
   }, [difficulty, showPrediction]);
 
   const aim = (event: React.PointerEvent<HTMLCanvasElement>) => {
+    input.current = event.pointerType === 'touch' ? 'touch' : 'mouse';
     const box = event.currentTarget.getBoundingClientRect();
     target.current = {
       x: ((event.clientX - box.left) / box.width) * WIDTH,
@@ -85,12 +123,9 @@ const AirHockey: React.FC = () => {
     const move = moves[event.key];
     if (!move) return;
     event.preventDefault();
+    input.current = 'keyboard';
     const { x, y } = game.current.player;
     target.current = { x: x + move[0], y: y + move[1] };
-  };
-
-  const restart = () => {
-    game.current = newGame();
   };
 
   const result = winner({ ...game.current, score });
@@ -100,7 +135,11 @@ const AirHockey: React.FC = () => {
       <div className="game-controls">
         <label>
           Difficulty{' '}
-          <select value={difficulty} onChange={(e) => setDifficulty(e.target.value as Difficulty)}>
+          <select value={difficulty} onChange={(e) => {
+              // A match is played at one difficulty, so changing it starts a new one.
+              restart();
+              setDifficulty(e.target.value as Difficulty);
+            }}>
             <option value="easy">Easy</option>
             <option value="medium">Medium</option>
             <option value="hard">Hard</option>
@@ -127,6 +166,15 @@ const AirHockey: React.FC = () => {
         onPointerMove={aim}
         onPointerDown={aim}
         onKeyDown={nudge}
+      />
+      <Insights
+        matches={matches}
+        onReset={() => {
+          resetData();
+          recorder.current = new Recorder();
+          game.current = newGame();
+          setMatches([]);
+        }}
       />
     </div>
   );

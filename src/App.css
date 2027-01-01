@@ -149,3 +149,10 @@ main > .resume-section:first-child { margin-top: 0; }
   .timeline-entry, .project { transition: none; }
   .timeline-entry:hover, .project:hover { transform: none; }
 }
+
+.insights { margin-top: 2rem; }
+.insights h4 { font-size: 1rem; font-weight: 700; margin-top: 1.25rem; }
+.insights td:first-child { text-transform: capitalize; }
+.heatmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-bottom: 1rem; }
+.heatmap div { padding: 0.75rem; text-align: center; border: 1px solid var(--bs-border-color); border-radius: 0.5rem; }
+.heatmap strong { display: block; }
