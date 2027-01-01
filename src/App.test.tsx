@@ -1,6 +1,7 @@
 import React from 'react';
 import { fireEvent, render } from '@testing-library/react';
 import App from './App';
+import { education, projects } from './data/resume';
 
 test('renders the hero with contact links', () => {
   const { getByRole } = render(<App />);
@@ -78,4 +79,11 @@ test('the side menu jumps to a section without leaving the Home tab', () => {
   const { getByRole } = render(<App />);
   fireEvent.click(getByRole('button', { name: 'Speaking' }));
   expect(scroll.mock.contexts[0]).toHaveProperty('id', 'speaking');
+});
+
+test('every project listed under a degree exists', () => {
+  const titles = projects.map((project) => project.title);
+  for (const { projects: listed } of education) {
+    for (const title of listed) expect(titles).toContain(title);
+  }
 });

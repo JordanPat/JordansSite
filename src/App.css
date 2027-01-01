@@ -26,7 +26,8 @@ main.site { padding-top: 2rem; padding-bottom: 4rem; }
     linear-gradient(120deg, #0b1630, #0c3b66 60%, #0f6b73);
 }
 .hero h1 { font-size: clamp(2rem, 6vw, 3.25rem); font-weight: 800; letter-spacing: -0.02em; }
-.hero .lead { color: #bae6fd; }
+.hero .lead { color: #bae6fd; margin-bottom: 0.25rem; }
+.hero .degrees { color: #e0f2fe; font-size: 0.9rem; }
 .hero a { color: #fff; }
 .hero .btn { color: #fff; border-color: rgba(255, 255, 255, 0.5); white-space: nowrap; }
 .hero .btn:hover { background: rgba(255, 255, 255, 0.15); }

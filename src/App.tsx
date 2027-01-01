@@ -10,7 +10,7 @@ import ThemeToggle from './components/ThemeToggle';
 import Timeline from './components/Timeline';
 import Toc from './components/Toc';
 import { tabs, useTab } from './components/useTab';
-import { education, highlights, profile, speaking } from './data/resume';
+import { education, highlights, profile, school, speaking } from './data/resume';
 
 // Downloaded only if a visitor opens the Game tab.
 const AirHockey = lazy(() => import('./game/AirHockey'));
@@ -28,6 +28,7 @@ const App: React.FC = () => {
             <ThemeToggle />
           </div>
           <p className="lead">{profile.headline}</p>
+          <p className="degrees">{[...education.map(({ short }) => short), school].join(' · ')}</p>
           <ul className="contact">
             <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
             <li><a href={profile.linkedin}>LinkedIn</a></li>
@@ -90,7 +91,17 @@ const App: React.FC = () => {
                 ))}
               </Section>
               <Section id="education" title="Education">
-                <ul>{education.map((entry) => <li key={entry}>{entry}</li>)}</ul>
+                {education.map(({ degree, projects }) => (
+                  <article key={degree}>
+                    <h3>{degree}</h3>
+                    <p className="muted">{school}</p>
+                    <ul>
+                      {projects.map((project) => (
+                        <li key={project}>{project}</li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
               </Section>
             </div>
           </div>

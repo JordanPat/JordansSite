@@ -9,7 +9,7 @@ export const profile = {
   github: 'https://github.com/JordanPat',
   linkedin: 'https://www.linkedin.com/in/jordan-barrilleaux-engineer',
   summary:
-    'AI/ML engineer with 11 years of experience in software, data and machine learning engineering. Lead engineer on an agentic AI platform, now in alpha, built for a governed environment in which people review agent output. Point of contact for agentic AI and manager of three engineers. M.S. in Computer Science with a Data Science concentration.',
+    'AI/ML engineer with 11 years of experience in software, data and machine learning engineering. Lead engineer on an agentic AI platform, now in alpha, built for a governed environment in which people review agent output. Point of contact for agentic AI and manager of three engineers.',
 };
 
 export const skills = [
@@ -134,9 +134,20 @@ export const speaking: Talk[] = [
   },
 ];
 
+export const school = 'University of Alabama in Huntsville';
+
+// `projects` holds titles from the list below; a test checks that they match.
 export const education = [
-  'M.S., Computer Science, Data Science Concentration, University of Alabama in Huntsville',
-  'B.S., Computer Engineering, University of Alabama in Huntsville',
+  {
+    degree: 'M.S., Computer Science, Data Science Concentration',
+    short: 'M.S. Computer Science (Data Science)',
+    projects: ['Cell Culture Image Classification'],
+  },
+  {
+    degree: 'B.S., Computer Engineering',
+    short: 'B.S. Computer Engineering',
+    projects: ['Reinforcement Learning Air Hockey Player', 'DSP Instrument Tuner', 'Pillow Fluffer 2000'],
+  },
 ];
 
 export interface Project {
@@ -190,5 +201,4 @@ export const resumeDoc =
 export const highlights = [
   { value: '11 years', label: 'of software, data and ML engineering' },
   { value: 'Agentic AI', label: 'lead engineer on a multi-agent platform' },
-  { value: 'M.S.', label: 'Computer Science, Data Science' },
 ];
