@@ -9,7 +9,7 @@ export const profile = {
   github: 'https://github.com/JordanPat',
   linkedin: 'https://www.linkedin.com/in/jordan-barrilleaux-engineer',
   summary:
-    'AI/ML engineer with 10 years of experience in software, data and machine learning engineering. Lead engineer on an agentic AI platform, now in alpha, built for a governed environment in which people review agent output. Point of contact for agentic AI and manager of three engineers. M.S. in Computer Science with a Data Science concentration.',
+    'AI/ML engineer with 11 years of experience in software, data and machine learning engineering. Lead engineer on an agentic AI platform, now in alpha, built for a governed environment in which people review agent output. Point of contact for agentic AI and manager of three engineers. M.S. in Computer Science with a Data Science concentration.',
 };
 
 export const skills = [
@@ -33,7 +33,7 @@ export const experience: Role[] = [
     company: 'Booz Allen Hamilton',
     title: 'Lead Data Scientist (previously Lead Data Engineer)',
     dates: 'October 2025 – Present',
-    tags: ['LangGraph', 'Amazon Bedrock', 'MCP', 'Python', 'AWS', 'Terraform', 'CI/CD', 'Apache Spark', 'Databricks', 'Scala', 'NLP'],
+    tags: ['LangGraph', 'Amazon Bedrock', 'MCP', 'Python', 'AWS', 'Terraform', 'CI/CD', 'Apache Spark', 'Databricks', 'Scala', 'NLP', 'Machine Learning'],
     bullets: [
       'Lead development of a multi-agent LangGraph system on Amazon Bedrock that turns tickets into researched design pages, story breakdowns and code commits for human review. The system is in alpha and used in PI planning, with mostly positive early results on time saved.',
       'Manage three direct reports in software and data science, and provide technical direction and code review across the wider team.',
@@ -157,7 +157,7 @@ export const resumeDoc =
   'https://docs.google.com/document/d/e/2PACX-1vT_KO1q3L_Pd7GvuF7nQeYnNuwBa4GQAWeyLYhzHqUqgvOphz8zAahEZta7JMgtXP0I_tyJv1_96MFT/pub';
 
 export const highlights = [
-  { value: '10 years', label: 'of software, data and ML engineering' },
+  { value: '11 years', label: 'of software, data and ML engineering' },
   { value: 'Agentic AI', label: 'lead engineer on a multi-agent platform' },
   { value: 'M.S.', label: 'Computer Science, Data Science' },
 ];
