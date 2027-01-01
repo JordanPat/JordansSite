@@ -9,7 +9,7 @@ export const profile = {
   github: 'https://github.com/JordanPat',
   linkedin: 'https://www.linkedin.com/in/jordan-barrilleaux-engineer',
   summary:
-    'AI/ML engineer with 10 years across software, data and ML engineering. Lead engineer on an agentic AI platform, now in alpha, built for a governed environment where people review what agents produce. Point of contact for agentic AI on a ~150-person program and manager of 3 engineers. MS in Computer Science, Data Science concentration.',
+    'AI/ML engineer with 10 years across software, data and ML engineering. Lead engineer on an agentic AI platform, now in alpha, built for a governed environment where people review what agents produce. Point of contact for agentic AI and manager of 3 engineers. MS in Computer Science, Data Science concentration.',
 };
 
 export const skills = [
