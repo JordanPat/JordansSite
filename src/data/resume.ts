@@ -112,7 +112,7 @@ export const speaking: Talk[] = [
   },
   {
     title: 'AI Code Assistant Best Practices',
-    detail: 'Presenter, internal brown bag for my current program',
+    detail: 'Presenter, knowledge share contract program',
     points: [
       'Covered model usage cost and model selection.',
       'Showed how commit hooks and CI/CD gates keep repositories clean.',

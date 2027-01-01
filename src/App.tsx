@@ -8,6 +8,7 @@ import Section from './components/Section';
 import SkillFilter from './components/SkillFilter';
 import ThemeToggle from './components/ThemeToggle';
 import Timeline from './components/Timeline';
+import Toc from './components/Toc';
 import { tabs, useTab } from './components/useTab';
 import { education, highlights, profile, speaking } from './data/resume';
 
@@ -47,49 +48,52 @@ const App: React.FC = () => {
 
       <Container as="main" className="site">
         {tab === 'home' && (
-          <>
-            <p className="summary">{profile.summary}</p>
-            <ul className="highlights">
-              {highlights.map(({ value, label }) => (
-                <li key={value}>
-                  <strong>{value}</strong>
-                  <span>{label}</span>
-                </li>
-              ))}
-            </ul>
-            <Section id="skills" title="Skills">
-              <SkillFilter selected={skill} onSelect={setSkill} />
-            </Section>
-            <Section id="experience" title="Experience">
-              <Timeline selected={skill} />
-            </Section>
-            <Section id="projects" title="Projects">
-              <Projects selected={skill} />
-            </Section>
-            <Section id="speaking" title="Speaking">
-              {speaking.map(({ title, detail, points, link }) => (
-                <article key={title}>
-                  <h3>{title}</h3>
-                  <p>{detail}</p>
-                  {points && (
-                    <ul>
-                      {points.map((point) => (
-                        <li key={point}>{point}</li>
-                      ))}
-                    </ul>
-                  )}
-                  {link && (
-                    <p>
-                      <a href={link.url}>{link.label}</a>
-                    </p>
-                  )}
-                </article>
-              ))}
-            </Section>
-            <Section id="education" title="Education">
-              <ul>{education.map((entry) => <li key={entry}>{entry}</li>)}</ul>
-            </Section>
-          </>
+          <div className="with-toc">
+            <Toc />
+            <div>
+              <p className="summary">{profile.summary}</p>
+              <ul className="highlights">
+                {highlights.map(({ value, label }) => (
+                  <li key={value}>
+                    <strong>{value}</strong>
+                    <span>{label}</span>
+                  </li>
+                ))}
+              </ul>
+              <Section id="skills" title="Skills">
+                <SkillFilter selected={skill} onSelect={setSkill} />
+              </Section>
+              <Section id="experience" title="Experience">
+                <Timeline selected={skill} />
+              </Section>
+              <Section id="projects" title="Projects">
+                <Projects selected={skill} />
+              </Section>
+              <Section id="speaking" title="Speaking">
+                {speaking.map(({ title, detail, points, link }) => (
+                  <article key={title}>
+                    <h3>{title}</h3>
+                    <p>{detail}</p>
+                    {points && (
+                      <ul>
+                        {points.map((point) => (
+                          <li key={point}>{point}</li>
+                        ))}
+                      </ul>
+                    )}
+                    {link && (
+                      <p>
+                        <a href={link.url}>{link.label}</a>
+                      </p>
+                    )}
+                  </article>
+                ))}
+              </Section>
+              <Section id="education" title="Education">
+                <ul>{education.map((entry) => <li key={entry}>{entry}</li>)}</ul>
+              </Section>
+            </div>
+          </div>
         )}
         {tab === 'resume' && (
           <Section id="full-resume" title="Full Resume">

@@ -71,3 +71,11 @@ test('clicking anywhere on a role card toggles it', () => {
   fireEvent.click(button);
   expect(button).toHaveAttribute('aria-expanded', 'false');
 });
+
+test('the side menu jumps to a section without leaving the Home tab', () => {
+  const scroll = vi.fn();
+  Element.prototype.scrollIntoView = scroll;
+  const { getByRole } = render(<App />);
+  fireEvent.click(getByRole('button', { name: 'Speaking' }));
+  expect(scroll.mock.contexts[0]).toHaveProperty('id', 'speaking');
+});

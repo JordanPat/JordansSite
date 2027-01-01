@@ -15,7 +15,7 @@ html { scroll-behavior: smooth; }
 
 body { background: var(--page); color: var(--bs-body-color); }
 
-.site { max-width: 60rem; }
+.site { max-width: 72rem; }
 main.site { padding-top: 2rem; padding-bottom: 4rem; }
 
 .hero {
@@ -69,7 +69,24 @@ main.site { padding-top: 2rem; padding-bottom: 4rem; }
 .highlights li { flex: 1 1 12rem; padding: 1.25rem; border-top: 3px solid var(--accent-2); }
 .highlights strong { display: block; font-size: 1.6rem; color: var(--accent); }
 
-.resume-section { margin-top: 3rem; }
+.resume-section { margin-top: 3rem; scroll-margin-top: 4.5rem; }
+
+/* A row of links on narrow screens, a sticky side menu on wide ones. */
+.toc { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-bottom: 1.5rem; }
+.toc button {
+  background: none;
+  border: 0;
+  border-radius: 0.5rem;
+  padding: 0.3rem 0.7rem;
+  color: var(--accent);
+  font-weight: 600;
+  text-align: left;
+}
+.toc button:hover { background: var(--bs-secondary-bg); }
+@media (min-width: 992px) {
+  .with-toc { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 2rem; }
+  .toc { flex-direction: column; flex-wrap: nowrap; position: sticky; top: 4.5rem; align-self: start; margin: 0; }
+}
 main > .resume-section:first-child { margin-top: 0; }
 .resume-section > h2 { font-weight: 800; margin-bottom: 1.25rem; }
 .resume-section > h2::after {
