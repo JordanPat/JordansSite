@@ -109,15 +109,23 @@ export const speaking: Talk[] = [
   {
     title: 'Trust Lives in the Harness: Enabling Agentic AI in Regulated Environments',
     detail: 'Co-presenter, AI Huntsville 2027 AI Symposium (upcoming, January 2027)',
+    points: [
+      'Constraining what agents can do before relying on human judgment',
+      'Putting determinism in the workflow structure rather than the prompt',
+      'Making failures loud, attributable and reconstructable from run records',
+      'Verifying that controls are wired in, not merely present, through negative testing',
+      'A checklist for testing whether an agentic system’s controls are real',
+    ],
   },
   {
     title: 'AI Code Assistant Best Practices',
     detail: 'Presenter, knowledge share contract program',
     points: [
-      'Covered model usage cost and model selection.',
-      'Showed how commit hooks and CI/CD gates keep repositories clean.',
-      'Shared prompting techniques drawn from several sources, including Felix Rieseberg’s post on ambitious prompting.',
-      'Demonstrated Claude Code context management with CLAUDE.md and session hooks, and multi-agent work with tmux and Git worktrees.',
+      'Model usage cost and model selection',
+      'Commit hooks and CI/CD gates that keep repositories clean',
+      'Prompting techniques from several sources, including Felix Rieseberg’s post on ambitious prompting',
+      'Claude Code context management with CLAUDE.md and session hooks',
+      'Multi-agent work with tmux and Git worktrees',
     ],
     link: {
       label: 'Rieseberg: How to be more ambitious',
