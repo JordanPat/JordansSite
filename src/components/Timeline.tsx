@@ -10,9 +10,16 @@ const Entry: React.FC<{ role: Role; selected: string | null; startOpen: boolean 
   const [open, setOpen] = useState(startOpen);
 
   return (
-    <li className={`timeline-entry ${highlightClass(role.tags, selected)}`}>
+    // The whole card toggles. The button inside keeps it reachable by keyboard and screen readers,
+    // and its clicks bubble up to here. Selecting text doesn't toggle.
+    <li
+      className={`timeline-entry ${highlightClass(role.tags, selected)}`}
+      onClick={() => {
+        if (!window.getSelection()?.toString()) setOpen(!open);
+      }}
+    >
       <h3>
-        <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <button type="button" aria-expanded={open}>
           {role.company} | {role.title}
         </button>
       </h3>

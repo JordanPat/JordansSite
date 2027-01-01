@@ -99,7 +99,7 @@ main > .resume-section:first-child { margin-top: 0; }
 .chip[aria-pressed='true'] { background: #0369a1; border-color: #0369a1; color: #fff; }
 
 .timeline { list-style: none; margin: 0; padding-left: 1.5rem; border-left: 2px solid var(--bs-border-color); }
-.timeline-entry { position: relative; margin-bottom: 1.25rem; padding: 1.25rem; }
+.timeline-entry { position: relative; margin-bottom: 1.25rem; padding: 1.25rem; cursor: pointer; }
 .timeline-entry::before {
   content: '';
   position: absolute;

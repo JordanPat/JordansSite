@@ -62,3 +62,12 @@ test('does not publish phone numbers or references', () => {
   const { container } = render(<App />);
   expect(container.textContent).not.toMatch(/\(\d{3}\)\s*\d{3}-\d{3,4}|references/i);
 });
+
+test('clicking anywhere on a role card toggles it', () => {
+  const { getByText, getByRole } = render(<App />);
+  const button = getByRole('button', { name: /astrion/i });
+  fireEvent.click(getByText('April 2024 – October 2025'));
+  expect(button).toHaveAttribute('aria-expanded', 'true');
+  fireEvent.click(button);
+  expect(button).toHaveAttribute('aria-expanded', 'false');
+});
