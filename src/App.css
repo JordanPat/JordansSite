@@ -150,7 +150,10 @@ main > .resume-section:first-child { margin-top: 0; }
   .timeline-entry:hover, .project:hover { transform: none; }
 }
 
-.insights { margin-top: 2rem; }
+.game-note { padding: 0.75rem 1rem; border-left: 3px solid var(--accent-2); background: var(--surface); }
+.game-note .btn-link { padding: 0; vertical-align: baseline; color: var(--accent); }
+.insights { margin-top: 2rem; scroll-margin-top: 4rem; }
+.insights h3 { scroll-margin-top: 4.5rem; }
 .insights h4 { font-size: 1rem; font-weight: 700; margin-top: 1.25rem; }
 .insights td:first-child { text-transform: capitalize; }
 .heatmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-bottom: 1rem; }

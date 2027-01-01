@@ -82,6 +82,18 @@ const App: React.FC = () => {
         )}
         {tab === 'game' && (
           <Section id="air-hockey" title="Air Hockey">
+            <p className="game-note">
+              Your matches are analyzed as you play: win rate, score margins, weak spots and paddle
+              position.{' '}
+              {/* A button, not a hash link: the hash selects the tab. */}
+              <button
+                type="button"
+                className="btn btn-link"
+                onClick={() => document.getElementById('insights-title')?.scrollIntoView()}
+              >
+                See your stats
+              </button>
+            </p>
             <p>
               A browser game inspired by my air hockey project. Its opponent follows simple rules to
               predict the puck’s path and is not the trained agent. The first to 7 points wins, and a

@@ -49,9 +49,13 @@ test('old resume links open the Resume tab', () => {
 test('the Game tab loads the table', async () => {
   // jsdom has no canvas; the game skips drawing without a context.
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
-  const { findByLabelText } = open('#game');
+  const { findByLabelText, getByRole } = open('#game');
   expect(await findByLabelText(/air hockey table/i)).toBeInTheDocument();
   expect(await findByLabelText('Your stats')).toBeInTheDocument();
+  const scroll = vi.fn();
+  Element.prototype.scrollIntoView = scroll;
+  fireEvent.click(getByRole('button', { name: 'See your stats' }));
+  expect(scroll).toHaveBeenCalled();
 });
 
 test('does not publish phone numbers or references', () => {
