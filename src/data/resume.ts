@@ -98,10 +98,33 @@ export const experience: Role[] = [
   },
 ];
 
-export const speaking = {
-  title: 'Trust Lives in the Harness: Enabling Agentic AI in Regulated Environments',
-  detail: 'Co-presenter, AI Huntsville 2027 AI Symposium (upcoming, January 2027)',
-};
+export interface Talk {
+  title: string;
+  detail: string;
+  points?: string[];
+  link?: { label: string; url: string };
+}
+
+export const speaking: Talk[] = [
+  {
+    title: 'Trust Lives in the Harness: Enabling Agentic AI in Regulated Environments',
+    detail: 'Co-presenter, AI Huntsville 2027 AI Symposium (upcoming, January 2027)',
+  },
+  {
+    title: 'AI Code Assistant Best Practices',
+    detail: 'Presenter, internal brown bag for my current program',
+    points: [
+      'Covered model usage cost and model selection.',
+      'Showed how commit hooks and CI/CD gates keep repositories clean.',
+      'Shared prompting techniques drawn from several sources, including Felix Rieseberg’s post on ambitious prompting.',
+      'Demonstrated Claude Code context management with CLAUDE.md and session hooks, and multi-agent work with tmux and Git worktrees.',
+    ],
+    link: {
+      label: 'Rieseberg: How to be more ambitious',
+      url: 'https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/',
+    },
+  },
+];
 
 export const education = [
   'M.S., Computer Science, Data Science Concentration, University of Alabama in Huntsville',

@@ -67,8 +67,24 @@ const App: React.FC = () => {
               <Projects selected={skill} />
             </Section>
             <Section id="speaking" title="Speaking">
-              <h3>{speaking.title}</h3>
-              <p>{speaking.detail}</p>
+              {speaking.map(({ title, detail, points, link }) => (
+                <article key={title}>
+                  <h3>{title}</h3>
+                  <p>{detail}</p>
+                  {points && (
+                    <ul>
+                      {points.map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {link && (
+                    <p>
+                      <a href={link.url}>{link.label}</a>
+                    </p>
+                  )}
+                </article>
+              ))}
             </Section>
             <Section id="education" title="Education">
               <ul>{education.map((entry) => <li key={entry}>{entry}</li>)}</ul>
