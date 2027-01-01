@@ -9,7 +9,7 @@ export const profile = {
   github: 'https://github.com/JordanPat',
   linkedin: 'https://www.linkedin.com/in/jordan-barrilleaux-engineer',
   summary:
-    'AI/ML engineer with 10 years across software, data and ML engineering. Lead engineer on an agentic AI platform, now in alpha, built for a governed environment where people review what agents produce. Point of contact for agentic AI and manager of 3 engineers. MS in Computer Science, Data Science concentration.',
+    'AI/ML engineer with 11 years of experience in software, data and machine learning engineering. Lead engineer on an agentic AI platform, now in alpha, built for a governed environment in which people review agent output. Point of contact for agentic AI and manager of three engineers. M.S. in Computer Science with a Data Science concentration.',
 };
 
 export const skills = [
@@ -33,16 +33,18 @@ export const experience: Role[] = [
     company: 'Booz Allen Hamilton',
     title: 'Lead Data Scientist (previously Lead Data Engineer)',
     dates: 'October 2025 – Present',
-    tags: ['LangGraph', 'Amazon Bedrock', 'MCP', 'Python', 'AWS', 'Terraform', 'CI/CD', 'Apache Spark', 'Databricks', 'Scala', 'NLP'],
+    tags: ['LangGraph', 'Amazon Bedrock', 'MCP', 'Python', 'AWS', 'Terraform', 'CI/CD', 'Apache Spark', 'Databricks', 'Scala', 'NLP', 'Machine Learning'],
     bullets: [
-      'Lead engineer on a multi-agent LangGraph system on Amazon Bedrock that turns tickets into researched design pages, story breakdowns and code commits for human review. Released in alpha and used in PI planning, with mostly positive early results on time saved.',
-      'Built MCP servers for issue tracking, wiki, source control and cloud services, and gave each agent role a restricted list of tools.',
+      'Lead development of a multi-agent LangGraph system on Amazon Bedrock that turns tickets into researched design pages, story breakdowns and code commits for human review. The system is in alpha and used in PI planning, with mostly positive early results on time saved.',
+      'Manage three direct reports in software and data science, and provide technical direction and code review across the wider team.',
+      'Direct the modernization of Scala, Python, Spark and Databricks pipelines.',
+      'Built MCP servers for issue tracking, wiki, source control and cloud services, and restricted each agent role to a defined set of tools.',
       'Designed a fail-closed dry-run mode that intercepts agent writes and logs each one as an auditable event.',
-      'Deployed a LiteLLM model gateway on ECS Fargate with Terraform for usage and spend tracking, published reusable GitLab CI/CD templates and added type-check, pre-commit and test gates.',
+      'Deployed a LiteLLM model gateway on ECS Fargate with Terraform to track usage and spend.',
+      'Published reusable GitLab CI/CD templates and added type-check, pre-commit and test gates.',
       'Authored architecture decision records and most of the platform’s automated tests, and codified guardrails for AI-assisted development.',
-      'Drove acceptance of an indexing data model refactor that in pre-production tests shrank the index and sped up ingestion with no query-latency regression. Direct modernization across Scala, Python, Spark and Databricks pipelines.',
-      'Owned a production NER pipeline (PySpark, SparkNLP) processing several million records.',
-      'Manage 3 direct reports in software and data science, and provide technical direction and code review across the wider team.',
+      'Secured acceptance of an indexing data model refactor that, in pre-production tests, shrank the index and accelerated ingestion with no query-latency regression.',
+      'Owned a production named entity recognition (NER) pipeline, built with PySpark and SparkNLP, that processed several million records.',
     ],
   },
   {
@@ -51,12 +53,12 @@ export const experience: Role[] = [
     dates: 'April 2024 – October 2025',
     tags: ['Python', 'Airflow', 'FastAPI', 'Machine Learning'],
     bullets: [
-      'Led a 3-engineer data engineering team through architectural changes and the integration of ML into existing pipelines.',
+      'Led a team of three data engineers through architectural changes and the integration of ML into existing pipelines.',
       'Delivered a 50x ingest speedup on a high-volume data source, unblocking downstream analytics.',
-      'Architected and deployed a microservices-based ETL platform on Apache Airflow, ingesting from multiple distinct data sources.',
+      'Architected and deployed a microservices-based ETL platform on Apache Airflow to ingest data from multiple sources.',
       'Applied clustering and supervised learning to cross-source entity resolution and data correlation.',
-      'Built low-latency FastAPI retrieval services and optimized relational and graph database performance.',
-      'Established TDD practices and a modular test suite for internal Python libraries and ETL components.',
+      'Built low-latency retrieval services with FastAPI and optimized relational and graph database performance.',
+      'Established test-driven development practices and a modular test suite for internal Python libraries and ETL components.',
     ],
   },
   {
@@ -77,7 +79,7 @@ export const experience: Role[] = [
     tags: ['Java'],
     bullets: [
       'Developed authentication and messaging components in Java supporting contract delivery.',
-      'Served as scrum master for system-level integration, coordinating with architects and customers.',
+      'Served as Scrum Master for system-level integration, coordinating with architects and customers.',
     ],
   },
   {
@@ -92,7 +94,7 @@ export const experience: Role[] = [
     title: 'Firmware Engineer',
     dates: 'May 2016 – May 2017',
     tags: ['C++', 'IoT'],
-    bullets: ['Led an intern team building a C++ business dashboard, and integrated IoT sensors for data center monitoring.'],
+    bullets: ['Led a team of interns in building a C++ business dashboard and integrated IoT sensors for data center monitoring.'],
   },
 ];
 
@@ -118,27 +120,27 @@ export interface Project {
 export const projects: Project[] = [
   {
     title: 'Reinforcement Learning Air Hockey Player',
-    description: 'Agent trained in OpenAI Gym with vision-based state representation (OpenCV, PyTorch/TensorFlow).',
+    description: 'Agent trained in OpenAI Gym on a vision-based state representation (OpenCV, PyTorch/TensorFlow).',
     tags: ['Machine Learning', 'Python', 'OpenCV', 'PyTorch', 'TensorFlow'],
-    details: ['Machine learning paddle arm using TensorFlow in Python', 'PID controlled opponent paddle', 'Puck tracking using OpenCV computer vision', 'Arduino controlled servo system'],
+    details: ['Machine learning paddle arm built with TensorFlow and Python', 'PID-controlled opponent paddle', 'Computer vision puck tracking with OpenCV', 'Arduino-controlled servo system'],
     link: 'https://github.com/ChargerAirHockey?tab=repositories',
     images: siteImages.mlAirHockey,
   },
   {
     title: 'Cell Culture Image Classification',
-    description: 'PyTorch and OpenCV computer vision pipeline for biological imagery.',
+    description: 'Computer vision pipeline for biological imagery, built with PyTorch and OpenCV.',
     tags: ['Machine Learning', 'Python', 'PyTorch', 'OpenCV'],
   },
   {
     title: 'DSP Instrument Tuner',
-    description: 'FFT-based pitch detection and spectrum analysis (NumPy).',
+    description: 'FFT-based pitch detection and spectrum analysis, built with NumPy.',
     tags: ['Python'],
   },
   {
     title: 'Cross-Platform Timer App',
-    description: 'React Native and Firebase.',
+    description: 'Mobile timer app built with React Native and Firebase.',
     tags: ['React Native'],
-    details: ['Start a timer in as little as 2 taps'],
+    details: ['Starts a timer in as few as two taps'],
     link: 'https://github.com/JordanPat/twoTapTimer',
     images: siteImages.twoTapTimer,
   },
@@ -155,7 +157,7 @@ export const resumeDoc =
   'https://docs.google.com/document/d/e/2PACX-1vT_KO1q3L_Pd7GvuF7nQeYnNuwBa4GQAWeyLYhzHqUqgvOphz8zAahEZta7JMgtXP0I_tyJv1_96MFT/pub';
 
 export const highlights = [
-  { value: '10 years', label: 'software, data and ML engineering' },
+  { value: '11 years', label: 'of software, data and ML engineering' },
   { value: 'Agentic AI', label: 'lead engineer on a multi-agent platform' },
-  { value: 'MS', label: 'Computer Science, Data Science' },
+  { value: 'M.S.', label: 'Computer Science, Data Science' },
 ];

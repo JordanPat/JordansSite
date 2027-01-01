@@ -83,9 +83,9 @@ const App: React.FC = () => {
         {tab === 'game' && (
           <Section id="air-hockey" title="Air Hockey">
             <p>
-              A browser game inspired by my air hockey project. The opponent here follows simple rules
-              that predict the puck’s path; it is not the trained agent. First to 7 wins, and a puck
-              held in one half for 7 seconds is served again.
+              A browser game inspired by my air hockey project. Its opponent follows simple rules to
+              predict the puck’s path and is not the trained agent. The first to 7 points wins, and a
+              puck held in one half for 7 seconds is served again.
             </p>
             <Suspense fallback={<p>Loading…</p>}>
               <AirHockey />
