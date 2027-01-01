@@ -15,7 +15,7 @@ const SkillFilter: React.FC<Props> = ({ selected, onSelect }) => {
 
   return (
     <>
-      <p>Pick a skill to highlight where I’ve used it.</p>
+      <p>Select a skill to highlight where I have used it.</p>
       <div className="chips">
         {tags.map((tag) => (
           <button
