@@ -1,12 +1,14 @@
 import React from 'react';
 import { fireEvent, render, within } from '@testing-library/react';
 import App from './App';
+import { careerYears } from './data/career';
 import { education, projects } from './data/resume';
 
 test('renders the hero with contact links', () => {
-  const { getByRole } = render(<App />);
+  const { getAllByRole, getByRole } = render(<App />);
   expect(getByRole('heading', { level: 1, name: /jordan p\. barrilleaux/i })).toBeInTheDocument();
-  expect(getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', expect.stringContaining('linkedin.com'));
+  // Once in the header and once in the footer.
+  expect(getAllByRole('link', { name: 'LinkedIn' })[0]).toHaveAttribute('href', expect.stringContaining('linkedin.com'));
 });
 
 test('expands a role', () => {
@@ -31,10 +33,10 @@ const open = (hash: string) => {
 afterEach(() => window.history.replaceState(null, '', '/'));
 
 test('the Resume tab shows the published Google Doc', () => {
-  const { getByTitle, getByRole, queryByRole } = open('#resume');
+  const { getByTitle, getByRole, container } = open('#resume');
   expect(getByTitle('Resume')).toHaveAttribute('src', expect.stringContaining('docs.google.com'));
   expect(getByRole('link', { name: 'Resume' })).toHaveAttribute('aria-current', 'page');
-  expect(queryByRole('heading', { name: 'Experience' })).not.toBeInTheDocument();
+  expect(container.querySelector('#experience')).toBeNull();
 });
 
 test('switches tabs when the hash changes', async () => {
@@ -58,7 +60,7 @@ const screenIsWide = (matches: boolean) =>
     removeListener: () => {},
   }));
 
-test('the Game tab loads the table', async () => {
+test('the Demo tab loads the table', async () => {
   // A narrow screen, where the analytics are in a drawer.
   screenIsWide(false);
   // jsdom has no canvas; the game skips drawing without a context.
@@ -109,4 +111,55 @@ test('a wide screen shows the analytics beside the table, without opening anythi
   // The cards are there with no click, and not inside a dialog.
   expect(await findByRole('button', { name: 'How Win chance is calculated' })).toBeInTheDocument();
   expect(queryByRole('dialog')).not.toBeInTheDocument();
+});
+
+test('career length counts whole years from May 2016', () => {
+  expect(careerYears(new Date(2027, 0, 2))).toBe(10);
+  expect(careerYears(new Date(2027, 3, 30))).toBe(10);
+  expect(careerYears(new Date(2027, 4, 1))).toBe(11);
+});
+
+test('picking a skill opens matching roles and can be cleared', () => {
+  const { getByRole } = render(<App />);
+  fireEvent.click(getByRole('button', { name: 'Kafka' }));
+  const role = getByRole('button', { name: /Full Stack/ });
+  expect(role).toHaveAttribute('aria-expanded', 'true');
+  fireEvent.click(getByRole('button', { name: 'Clear filter' }));
+  expect(role.closest('li')).not.toHaveClass('is-match');
+});
+
+test('the Resume tab offers a PDF made from the site data', () => {
+  const print = vi.fn();
+  vi.stubGlobal('print', print);
+  const { getByRole, container } = open('#resume');
+  fireEvent.click(getByRole('button', { name: 'Download PDF' }));
+  expect(print).toHaveBeenCalled();
+  expect(container.querySelector('.print-resume')?.textContent).toContain('AI/ML Engineering Lead');
+});
+
+test('publishes no uncleared figures or internal terms', () => {
+  const { container } = open('#resume');
+  expect(container.textContent).not.toMatch(/\$\d|\d+%|\bIC\b|150-person/);
+});
+
+test('several skills highlight anything using at least one of them', () => {
+  const { getByRole, getByText } = render(<App />);
+  fireEvent.click(getByRole('button', { name: 'Kafka' }));
+  fireEvent.click(getByRole('button', { name: 'Airflow' }));
+  expect(getByRole('button', { name: /Full Stack/ }).closest('li')).toHaveClass('is-match');
+  expect(getByRole('button', { name: /Astrion/ }).closest('li')).toHaveClass('is-match');
+  expect(getByRole('button', { name: /Dynetics/ }).closest('li')).toHaveClass('is-dimmed');
+  expect(getByText(/Kafka, Airflow:/)).toBeInTheDocument();
+  // Picking a skill again removes only that one.
+  fireEvent.click(getByRole('button', { name: 'Kafka' }));
+  expect(getByRole('button', { name: /Full Stack/ }).closest('li')).toHaveClass('is-dimmed');
+  expect(getByRole('button', { name: /Astrion/ }).closest('li')).toHaveClass('is-match');
+});
+
+test('clicking the current tab scrolls to the top', () => {
+  const scroll = vi.fn();
+  vi.stubGlobal('scrollTo', scroll);
+  const { getByRole } = open('#home');
+  fireEvent.click(getByRole('link', { name: 'Home' }));
+  expect(scroll).toHaveBeenCalledWith(0, 0);
 });
