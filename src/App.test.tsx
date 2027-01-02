@@ -61,7 +61,7 @@ test('the Game tab loads the table', async () => {
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
   const { findByLabelText, findByRole, getByRole } = open('#game');
   expect(await findByLabelText(/air hockey table/i)).toBeInTheDocument();
-  fireEvent.click(getByRole('button', { name: 'Open match analytics' }));
+  fireEvent.click(getByRole('button', { name: 'Analytics' }));
   const panel = within(await findByRole('dialog'));
   const flip = panel.getByRole('button', { name: 'How Aggression score is calculated' });
   expect(panel.queryByText(/composite index/i)).not.toBeInTheDocument();

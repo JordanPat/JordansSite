@@ -224,3 +224,30 @@ main > .resume-section:first-child { margin-top: 0; }
 @media (prefers-reduced-motion: reduce) {
   .metric-card .face { animation: none; }
 }
+
+/* Stays put while the page scrolls: a corner pill on phones, clear of the table's middle,
+   and a tab on the right edge on wider screens. */
+.panel-tab {
+  position: fixed;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 20;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.6rem 1.1rem;
+  color: #fff;
+  font-weight: 700;
+  background: linear-gradient(120deg, #0369a1, #0f766e);
+  box-shadow: 0 6px 20px rgba(2, 8, 23, 0.3);
+}
+@media (min-width: 768px) {
+  .panel-tab {
+    right: 0;
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 0.75rem 0 0 0.75rem;
+    padding: 1.1rem 0.6rem;
+    writing-mode: vertical-rl;
+  }
+}

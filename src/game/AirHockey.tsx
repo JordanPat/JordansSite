@@ -199,6 +199,9 @@ const AirHockey: React.FC = () => {
           public database. Shared records stay there after you reset or opt out.
         </label>
       )}
+      <button type="button" className="panel-tab" aria-haspopup="dialog" onClick={() => setPanel(true)}>
+        Analytics
+      </button>
       <AnalyticsPanel
         show={panel}
         onHide={() => setPanel(false)}
