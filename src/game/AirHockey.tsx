@@ -3,6 +3,7 @@ import {
   Difficulty, GOAL_W, HEIGHT, PADDLE_R, PUCK_R, State, WIDTH, newGame, predictX, step, winner,
 } from './physics';
 import Insights from './Insights';
+import WinChance from './WinChance';
 import { Input, Recorder, loadMatches, resetData } from './stats';
 
 const DT = 1 / 120;
@@ -167,6 +168,7 @@ const AirHockey: React.FC = () => {
         onPointerDown={aim}
         onKeyDown={nudge}
       />
+      <WinChance score={score} />
       <Insights
         matches={matches}
         onReset={() => {

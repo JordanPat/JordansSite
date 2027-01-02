@@ -114,8 +114,8 @@ const App: React.FC = () => {
         {tab === 'game' && (
           <Section id="air-hockey" title="Air Hockey">
             <p className="game-note">
-              Your matches are analyzed as you play: win rate, score margins, weak spots and paddle
-              position.{' '}
+              Your matches are analyzed as you play: win chance, aggression score, win rate and weak
+              spots.{' '}
               {/* A button, not a hash link: the hash selects the tab. */}
               <button
                 type="button"

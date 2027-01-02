@@ -3,8 +3,23 @@ import { Difficulty, GameEvent, GOAL_W, HEIGHT, WIDTH, Body } from './physics';
 
 export type Input = 'mouse' | 'touch' | 'keyboard';
 
+export interface Shot {
+  /** Puck position and velocity just after the hit, in table pixels and pixels a second. */
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  lunge: boolean;
+  t: number;
+  /** What happened next: scored, returned by the computer, own goal, hit again, or neither. */
+  outcome: 'goal' | 'returned' | 'conceded' | 'rehit' | 'none';
+}
+
+// Contact lasting several steps is one shot.
+const SAME_SHOT_S = 0.25;
+
 export interface Match {
-  v: 1;
+  v: 1 | 2;
   playerId: string;
   sessionId: string;
   matchNumber: number;
@@ -20,6 +35,8 @@ export interface Match {
   reserves: number;
   goals: { scorer: 'player' | 'cpu'; x: number; t: number }[];
   zones: number[];
+  /** Missing from version 1 records. */
+  shots?: Shot[];
 }
 
 const MATCHES = 'hockey.matches';
@@ -64,7 +81,7 @@ function idFrom(store: Store, key: string): string {
 export function loadMatches(): Match[] {
   try {
     const parsed = JSON.parse(read(local, MATCHES) ?? '[]');
-    return Array.isArray(parsed) ? parsed.filter((m) => m?.v === 1) : [];
+    return Array.isArray(parsed) ? parsed.filter((m) => m?.v === 1 || m?.v === 2) : [];
   } catch {
     return [];
   }
@@ -85,7 +102,9 @@ export function resetData() {
 export class Recorder {
   private startedAt: string | null = null;
   private duration = 0;
-  private hits = 0;
+  private shots: Shot[] = [];
+  private open: Shot | null = null;
+  private lastHit = -Infinity;
   private reserves = 0;
   private goals: Match['goals'] = [];
   private zones: number[] = Array(9).fill(0);
@@ -105,7 +124,10 @@ export class Recorder {
     const row = Math.min(2, Math.max(0, Math.floor(((paddle.y - HEIGHT / 2) / (HEIGHT / 2)) * 3)));
     this.zones[row * 3 + column] += dt;
     for (const event of events) {
-      if (event.type === 'hit') this.hits += 1;
+      if (event.type === 'hit') this.hit(event);
+      if (event.type === 'cpuHit') this.close('returned');
+      if (event.type === 'reserve') this.close('none');
+      if (event.type === 'goal') this.close(event.scorer === 'player' ? 'goal' : 'conceded');
       if (event.type === 'reserve') this.reserves += 1;
       if (event.type === 'goal') {
         const across = (event.x - (WIDTH - GOAL_W) / 2) / GOAL_W;
@@ -116,6 +138,23 @@ export class Recorder {
         });
       }
     }
+  }
+
+  private hit({ x, y, vx, vy, lunge }: Extract<GameEvent, { type: 'hit' }>) {
+    const values = { x: Math.round(x), y: Math.round(y), vx: Math.round(vx), vy: Math.round(vy), lunge };
+    if (this.open && this.duration - this.lastHit < SAME_SHOT_S) {
+      Object.assign(this.open, values);
+    } else {
+      this.close('rehit');
+      this.open = { ...values, t: Math.round(this.duration * 10) / 10, outcome: 'none' };
+      this.shots.push(this.open);
+    }
+    this.lastHit = this.duration;
+  }
+
+  private close(outcome: Shot['outcome']) {
+    if (this.open) this.open.outcome = outcome;
+    this.open = null;
   }
 
   /** Store the match if one started and isn't stored yet. Returns true if it was. */
@@ -129,7 +168,7 @@ export class Recorder {
     this.saved = true;
     const matches = loadMatches();
     matches.push({
-      v: 1,
+      v: 2,
       playerId: idFrom(local, PLAYER),
       sessionId: idFrom(session, SESSION),
       matchNumber: (matches[matches.length - 1]?.matchNumber ?? 0) + 1,
@@ -141,10 +180,11 @@ export class Recorder {
       completed: end.completed,
       playerScore: end.score.player,
       cpuScore: end.score.cpu,
-      hits: this.hits,
+      hits: this.shots.length,
       reserves: this.reserves,
       goals: this.goals,
       zones: this.zones.map((s) => Math.round(s * 10) / 10),
+      shots: this.shots,
     });
     write(local, MATCHES, JSON.stringify(matches.slice(-KEEP)));
     return true;

@@ -177,3 +177,18 @@ main > .resume-section:first-child { margin-top: 0; }
 .heatmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-bottom: 1rem; }
 .heatmap div { padding: 0.75rem; text-align: center; border: 1px solid var(--bs-border-color); border-radius: 0.5rem; }
 .heatmap strong { display: block; }
+
+.win-chance { margin: 0.75rem 0 0; }
+.win-chance svg { display: block; width: 100%; height: auto; }
+.win-chance .even { stroke: var(--bs-border-color); stroke-dasharray: 4 4; }
+.win-chance polyline { fill: none; stroke: var(--accent); stroke-width: 2; }
+.win-chance circle { fill: var(--accent); }
+.win-chance .hit-area { fill: transparent; }
+
+.signals { list-style: none; padding: 0; }
+.signals li { display: grid; grid-template-columns: 8rem 1fr 2.5rem; gap: 0 0.5rem; align-items: center; margin-bottom: 0.4rem; }
+.signals strong { text-align: right; }
+.signals small { grid-column: 2 / 4; }
+.signals .bar { height: 8px; background: var(--bs-secondary-bg); border-radius: 4px; }
+.signals .bar span { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+.method { margin-bottom: 1rem; }

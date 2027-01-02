@@ -5,7 +5,7 @@ export const PUCK_R = 15;
 export const PADDLE_R = 28;
 export const GOAL_W = 150;
 export const WIN_SCORE = 7;
-const MAX_PUCK_SPEED = 850;
+export const MAX_PUCK_SPEED = 850;
 const CPU_LINE = 75;
 // Seconds the puck may stay in one half before it is served again.
 const SHOT_CLOCK = 7;
@@ -30,8 +30,10 @@ export interface State {
 }
 
 export type GameEvent =
-  | { type: 'hit' }
+  /** A player strike: where it was and how the puck left. `lunge` means the paddle was moving forward. */
+  | { type: 'hit'; x: number; y: number; vx: number; vy: number; lunge: boolean }
   | { type: 'goal'; scorer: 'player' | 'cpu'; x: number }
+  | { type: 'cpuHit' }
   | { type: 'reserve' };
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
@@ -154,12 +156,16 @@ export function step(state: State, target: { x: number; y: number }, difficulty:
   puck.x += puck.vx * dt;
   puck.y += puck.vy * dt;
 
-  if (collide(puck, player)) events.push({ type: 'hit' });
-  collide(puck, cpu);
+  const struck = collide(puck, player);
+  if (collide(puck, cpu)) events.push({ type: 'cpuHit' });
   const speed = Math.hypot(puck.vx, puck.vy);
   if (speed > MAX_PUCK_SPEED) {
     puck.vx *= MAX_PUCK_SPEED / speed;
     puck.vy *= MAX_PUCK_SPEED / speed;
+  }
+  if (struck) {
+    const { x, y, vx, vy } = puck;
+    events.push({ type: 'hit', x, y, vx, vy, lunge: player.vy < -100 });
   }
   bounceOffWalls(puck);
   separate(player, puck);

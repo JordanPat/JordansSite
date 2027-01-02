@@ -16,7 +16,7 @@ A random player ID kept in `localStorage`, and a session ID kept in `sessionStor
 No IP address, name or other personal data is collected. This identifies a browser,
 not a person: another device, cleared data or a private window looks like a new player.
 
-## Match record (version 1)
+## Match record (version 2)
 
 | Field | Meaning |
 |---|---|
@@ -30,6 +30,7 @@ not a person: another device, cleared data or a private window looks like a new 
 | `completed` | Someone reached 7 |
 | `playerScore`, `cpuScore` | Final or abandoned score |
 | `hits`, `reserves` | Player strikes; shot-clock re-serves |
+| `shots` | Per strike: position, velocity, forward motion, seconds, outcome (`goal`, `returned`, `conceded`, `rehit`, `none`). Contacts within 0.25 s are one shot |
 | `goals` | Scorer, position across the goal mouth (0 left to 1 right), seconds |
 | `zones` | Seconds the paddle spent in each cell of a 3×3 grid of the player's half |
 
@@ -42,6 +43,16 @@ the tab ends it with `completed: false`.
 - **Learning curve:** score margin (player − computer) by match number, completed only.
 - **Weak spots:** goals conceded by left, centre and right third of the goal.
 - **Paddle position:** share of play time in each grid cell.
+
+- **Aggression (0–100):** equal-weight average of front-third time (50% = 100),
+  hits per minute (30 = 100), mean shot speed (850 px/s = 100) and share of hits
+  moving forward. Needs 5 shots. The scales are first guesses to revisit with data.
+  To validate: compare with results within one difficulty; the link is only a
+  correlation, since the score can change how someone plays.
+- **Win chance:** points are independent with probability p = (won + 2) / (played + 4);
+  the chance of reaching 7 first follows. Ignores difficulty and play style.
+- **Expected goals (planned):** probability a shot scores, fitted from `shots`
+  once there is enough data. Own goals and shots hit backwards stay in the record.
 
 Always show the number of matches behind a figure.
 
