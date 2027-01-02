@@ -157,17 +157,17 @@ export class Recorder {
     this.open = null;
   }
 
-  /** Store the match if one started and isn't stored yet. Returns true if it was. */
+  /** Store the match if one started and isn't stored yet, and return it. */
   save(end: {
     difficulty: Difficulty;
     input: Input;
     completed: boolean;
     score: { player: number; cpu: number };
-  }): boolean {
-    if (this.saved || !this.startedAt) return false;
+  }): Match | null {
+    if (this.saved || !this.startedAt) return null;
     this.saved = true;
     const matches = loadMatches();
-    matches.push({
+    const match: Match = {
       v: 2,
       playerId: idFrom(local, PLAYER),
       sessionId: idFrom(session, SESSION),
@@ -185,9 +185,10 @@ export class Recorder {
       goals: this.goals,
       zones: this.zones.map((s) => Math.round(s * 10) / 10),
       shots: this.shots,
-    });
+    };
+    matches.push(match);
     write(local, MATCHES, JSON.stringify(matches.slice(-KEEP)));
-    return true;
+    return match;
   }
 }
 

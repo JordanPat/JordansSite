@@ -32,6 +32,9 @@ jobs:
       # No VITE_GA_ID: review visits should not show up in analytics.
       - name: Build
         run: yarn build
+        env:
+          VITE_FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID_TEST }}
+          VITE_FIREBASE_API_KEY: ${{ vars.FIREBASE_API_KEY_TEST }}
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@v3
         with:

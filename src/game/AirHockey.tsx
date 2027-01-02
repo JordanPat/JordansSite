@@ -2,8 +2,10 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   Difficulty, GOAL_W, HEIGHT, PADDLE_R, PUCK_R, State, WIDTH, newGame, predictX, step, winner,
 } from './physics';
+import Everyone from './Everyone';
 import Insights from './Insights';
 import WinChance from './WinChance';
+import { config, isSharing, setSharing, shareMatch } from './share';
 import { Input, Recorder, loadMatches, resetData } from './stats';
 
 const DT = 1 / 120;
@@ -54,19 +56,23 @@ const AirHockey: React.FC = () => {
   const [score, setScore] = useState({ player: 0, cpu: 0 });
   const [matches, setMatches] = useState(loadMatches);
   const recorder = useRef(new Recorder());
+  const [sharing, setShared] = useState(isSharing);
   const input = useRef<Input>('mouse');
   const level = useRef(difficulty);
   level.current = difficulty;
 
   // Reads only refs, so it is safe to call from listeners set up once.
   const saveMatch = () => {
-    const saved = recorder.current.save({
+    const match = recorder.current.save({
       difficulty: level.current,
       input: input.current,
       completed: winner(game.current) !== null,
       score: game.current.score,
     });
-    if (saved) setMatches(loadMatches());
+    if (match) {
+      setMatches(loadMatches());
+      void shareMatch(match);
+    }
   };
 
   const restart = () => {
@@ -169,8 +175,23 @@ const AirHockey: React.FC = () => {
         onKeyDown={nudge}
       />
       <WinChance score={score} />
+      {config && (
+        <label className="share-choice">
+          <input
+            type="checkbox"
+            checked={sharing}
+            onChange={(e) => {
+              setSharing(e.target.checked);
+              setShared(isSharing());
+            }}
+          />{' '}
+          Share my matches anonymously. This sends scores and how you played, with a random ID, to a
+          public database. Shared records stay there after you reset or opt out.
+        </label>
+      )}
       <Insights
         matches={matches}
+        shared={config !== null && sharing}
         onReset={() => {
           resetData();
           recorder.current = new Recorder();
@@ -178,6 +199,7 @@ const AirHockey: React.FC = () => {
           setMatches([]);
         }}
       />
+      {config && <Everyone config={config} mine={matches} />}
     </div>
   );
 };

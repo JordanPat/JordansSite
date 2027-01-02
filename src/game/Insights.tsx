@@ -1,11 +1,7 @@
 import React from 'react';
 import { Aggression, aggression } from './analytics';
+import { Conceded, WinRates, percent, shade } from './charts';
 import { Match, summarize } from './stats';
-
-const percent = (share: number) => `${Math.round(share * 100)}%`;
-const shade = (share: number) => ({
-  background: `rgba(14, 165, 233, ${Math.min(0.6, share)})`,
-});
 
 const Style: React.FC<{ title: string; value: Aggression }> = ({ title, value }) => (
   <>
@@ -27,16 +23,25 @@ const Style: React.FC<{ title: string; value: Aggression }> = ({ title, value })
   </>
 );
 
-const Insights: React.FC<{ matches: Match[]; onReset: () => void }> = ({ matches, onReset }) => {
+interface Props {
+  matches: Match[];
+  shared: boolean;
+  onReset: () => void;
+}
+
+const Insights: React.FC<Props> = ({ matches, shared, onReset }) => {
   const { completed, abandoned, byDifficulty, margins, conceded, zoneShare } = summarize(matches);
-  const goals = conceded.reduce((a, b) => a + b, 0);
   const overall = aggression(matches);
   const latest = matches.length > 1 ? aggression(matches.slice(-1)) : null;
 
   return (
     <section className="insights" aria-labelledby="insights-title">
       <h3 id="insights-title">Your stats</h3>
-      <p className="muted">Saved only in this browser. Nothing about your matches is sent to a server.</p>
+      <p className="muted">
+        {shared
+          ? 'Saved in this browser and shared anonymously.'
+          : 'Saved only in this browser. Your matches are not being sent anywhere.'}
+      </p>
       {matches.length === 0 ? (
         <p>Play a match to see your stats.</p>
       ) : (
@@ -44,20 +49,7 @@ const Insights: React.FC<{ matches: Match[]; onReset: () => void }> = ({ matches
           <p>
             {completed} finished, {abandoned} unfinished.
           </p>
-          <table className="table table-sm">
-            <thead>
-              <tr><th>Difficulty</th><th>Won</th><th>Likely win rate (95%)</th></tr>
-            </thead>
-            <tbody>
-              {byDifficulty.map(({ difficulty, n, wins, interval }) => (
-                <tr key={difficulty}>
-                  <td>{difficulty}</td>
-                  <td>{n ? `${wins} of ${n}` : '—'}</td>
-                  <td>{n ? `${percent(interval[0])} to ${percent(interval[1])}` : '—'}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <WinRates rows={byDifficulty} />
           {margins.length > 1 && (
             <p>
               Score margin, last {Math.min(10, margins.length)} finished matches:{' '}
@@ -73,15 +65,7 @@ const Insights: React.FC<{ matches: Match[]; onReset: () => void }> = ({ matches
           ) : (
             <p>Hit the puck a few more times to get an aggression score.</p>
           )}
-          <h4>Goals you conceded ({goals})</h4>
-          <div className="heatmap">
-            {['Left', 'Centre', 'Right'].map((side, i) => (
-              <div key={side} style={shade(goals ? conceded[i] / goals : 0)}>
-                {side}
-                <strong>{conceded[i]}</strong>
-              </div>
-            ))}
-          </div>
+          <Conceded title="Goals you conceded" conceded={conceded} />
           <h4>Where your paddle spends time</h4>
           <p className="muted">Your half, with your goal at the bottom.</p>
           <div className="heatmap">

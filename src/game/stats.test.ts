@@ -50,11 +50,11 @@ test('the simulation reports a goal', () => {
 test('a match is recorded from the first hit, once, under the same player', () => {
   const recorder = new Recorder();
   recorder.tick([], paddle, false, 1);
-  expect(recorder.save(end)).toBe(false);
+  expect(recorder.save(end)).toBeNull();
 
   recorder.tick([hit, { type: 'goal', scorer: 'cpu', x: WIDTH / 2 }], paddle, true, 2);
-  expect(recorder.save(end)).toBe(true);
-  expect(recorder.save(end)).toBe(false);
+  expect(recorder.save(end)).toMatchObject({ matchNumber: 1 });
+  expect(recorder.save(end)).toBeNull();
 
   const second = new Recorder();
   second.tick([hit], paddle, false, 1);

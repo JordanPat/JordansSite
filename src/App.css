@@ -192,3 +192,4 @@ main > .resume-section:first-child { margin-top: 0; }
 .signals .bar { height: 8px; background: var(--bs-secondary-bg); border-radius: 4px; }
 .signals .bar span { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
 .method { margin-bottom: 1rem; }
+.share-choice { display: block; margin-top: 0.75rem; font-size: 0.9rem; }

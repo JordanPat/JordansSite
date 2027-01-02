@@ -56,6 +56,20 @@ the tab ends it with `completed: false`.
 
 Always show the number of matches behind a figure.
 
+## Shared records
+
+Players can turn sharing off. A shared match is one document in `matches`: the scalar
+fields above, `detail` (goals, zones and up to 400 shots as JSON) and a server-set
+`createdAt`. The panel reads the 200 most recent.
+
+- Anyone can add or read records; nobody can change or delete them from a browser.
+- Rules check shape and size only, so invented results are possible. Readers of the
+  data validate each record. App Check would raise the bar if it becomes a problem.
+- The aggression comparison uses one score per player and needs 5 other players.
+- Live data is in `jordanportfoliosite`; staging and previews use `jordanportfoliosite-test`.
+
+Deploy rules with `npx firebase-tools@13 deploy --only firestore:rules -P <project ID>`.
+
 ## Phases
 
 1. Your stats, computed and stored only in the browser.
