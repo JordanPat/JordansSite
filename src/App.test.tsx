@@ -177,8 +177,9 @@ test('a match can be paused and resumed', async () => {
 });
 
 test('the Resume tab tells phone users how to read the document', () => {
-  const { getByRole } = open('#resume');
-  expect(getByRole('link', { name: 'open it in a new tab' })).toBeInTheDocument();
+  const { getByRole, getByTitle } = open('#resume');
+  expect(getByRole('link', { name: 'Open it in a new tab' })).toBeInTheDocument();
+  expect(getByTitle('Resume')).toHaveClass('d-none', 'd-md-block');
 });
 
 test('search and link-preview tags point at the live site', () => {
