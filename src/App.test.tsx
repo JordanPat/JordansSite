@@ -195,3 +195,12 @@ test('the prompt injection example is visible, and the same with or without Java
   expect(getByText(DEMO_PROMPT)).toBeVisible();
   expect(indexHtml).toContain(DEMO_PROMPT);
 });
+
+test('the color mode button switches between light and dark, and remembers', () => {
+  localStorage.setItem('theme', 'dark');
+  const { getByRole } = render(<App />);
+  fireEvent.click(getByRole('button', { name: 'Light mode' }));
+  expect(document.documentElement.getAttribute('data-bs-theme')).toBe('light');
+  expect(localStorage.getItem('theme')).toBe('light');
+  expect(getByRole('button', { name: 'Dark mode' })).toBeInTheDocument();
+});
