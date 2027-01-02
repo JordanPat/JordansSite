@@ -26,21 +26,26 @@ const App: React.FC = () => {
     <div className={`page-${tab}`}>
       <header className="hero">
         <Container className="site">
-          <div className="hero-top">
-            <h1>{profile.name}</h1>
-            <ThemeToggle />
+          <div className="hero-body">
+            <img className="headshot" src="/imgs/headshot.png" alt={profile.name} width={320} height={400} />
+            <div className="hero-text">
+              <div className="hero-top">
+                <h1>{profile.name}</h1>
+                <ThemeToggle />
+              </div>
+              <p className="lead">{profile.headline}</p>
+              <p className="degrees">{[...education.map(({ short }) => short), school].join(' · ')}</p>
+              <ul className="contact">
+                <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+                <li><a href={profile.linkedin}>LinkedIn</a></li>
+                <li><a href={profile.github}>GitHub</a></li>
+              </ul>
+              <p className="cta">
+                <a className="btn btn-light btn-sm" href="#resume">View resume</a>
+                <a className="btn btn-outline-light btn-sm" href="#demo">Try the demo</a>
+              </p>
+            </div>
           </div>
-          <p className="lead">{profile.headline}</p>
-          <p className="degrees">{[...education.map(({ short }) => short), school].join(' · ')}</p>
-          <ul className="contact">
-            <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
-            <li><a href={profile.linkedin}>LinkedIn</a></li>
-            <li><a href={profile.github}>GitHub</a></li>
-          </ul>
-          <p className="cta">
-            <a className="btn btn-light btn-sm" href="#resume">View resume</a>
-            <a className="btn btn-outline-light btn-sm" href="#demo">Try the demo</a>
-          </p>
         </Container>
       </header>
 
