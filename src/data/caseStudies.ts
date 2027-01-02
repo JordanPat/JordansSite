@@ -13,7 +13,7 @@ export interface CaseStudy {
   links: { label: string; url: string }[];
 }
 
-const repo = 'https://github.com/JordanPat/JordansSite/blob/master';
+const repo = 'https://github.com/JordanPat/JordansSite/blob/dev';
 
 export const caseStudies: CaseStudy[] = [
   {
