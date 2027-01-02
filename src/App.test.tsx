@@ -1,5 +1,5 @@
 import React from 'react';
-import { fireEvent, render } from '@testing-library/react';
+import { fireEvent, render, within } from '@testing-library/react';
 import App from './App';
 import { education, projects } from './data/resume';
 
@@ -48,15 +48,25 @@ test('old resume links open the Resume tab', () => {
 });
 
 test('the Game tab loads the table', async () => {
+  // The drawer asks about screen size, which jsdom can't answer.
+  vi.stubGlobal('matchMedia', (query: string) => ({
+    matches: false,
+    media: query,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    addListener: () => {},
+    removeListener: () => {},
+  }));
   // jsdom has no canvas; the game skips drawing without a context.
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
-  const { findByLabelText, getByRole } = open('#game');
+  const { findByLabelText, findByRole, getByRole } = open('#game');
   expect(await findByLabelText(/air hockey table/i)).toBeInTheDocument();
-  expect(await findByLabelText('Your stats')).toBeInTheDocument();
-  const scroll = vi.fn();
-  Element.prototype.scrollIntoView = scroll;
-  fireEvent.click(getByRole('button', { name: 'See your stats' }));
-  expect(scroll).toHaveBeenCalled();
+  fireEvent.click(getByRole('button', { name: 'Open match analytics' }));
+  const panel = within(await findByRole('dialog'));
+  const flip = panel.getByRole('button', { name: 'How Aggression score is calculated' });
+  expect(panel.queryByText(/composite index/i)).not.toBeInTheDocument();
+  fireEvent.click(flip);
+  expect(panel.getByText(/composite index/i)).toBeInTheDocument();
 });
 
 test('does not publish phone numbers or references', () => {

@@ -2,8 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   Difficulty, GOAL_W, HEIGHT, PADDLE_R, PUCK_R, State, WIDTH, newGame, predictX, step, winner,
 } from './physics';
-import Everyone from './Everyone';
-import Insights from './Insights';
+import AnalyticsPanel from './AnalyticsPanel';
 import WinChance from './WinChance';
 import { config, isSharing, setSharing, shareMatch } from './share';
 import { Input, Recorder, loadMatches, resetData } from './stats';
@@ -57,6 +56,9 @@ const AirHockey: React.FC = () => {
   const [matches, setMatches] = useState(loadMatches);
   const recorder = useRef(new Recorder());
   const [sharing, setShared] = useState(isSharing);
+  const [panel, setPanel] = useState(false);
+  const paused = useRef(panel);
+  paused.current = panel;
   const input = useRef<Input>('mouse');
   const level = useRef(difficulty);
   level.current = difficulty;
@@ -100,6 +102,8 @@ const AirHockey: React.FC = () => {
       // Cap the catch-up so returning to a background tab doesn't skip ahead.
       pending += Math.min((now - last) / 1000, 0.05);
       last = now;
+      // Time spent reading the panel is dropped, not caught up afterwards.
+      if (paused.current) pending = 0;
       for (; pending >= DT; pending -= DT) {
         const events = step(game.current, target.current, difficulty, DT);
         recorder.current.tick(events, game.current.player, showPrediction, DT);
@@ -139,6 +143,12 @@ const AirHockey: React.FC = () => {
 
   return (
     <div className="game">
+      <p className="game-note">
+        Your matches are analyzed as you play.{' '}
+        <button type="button" className="btn btn-link" onClick={() => setPanel(true)}>
+          Open match analytics
+        </button>
+      </p>
       <div className="game-controls">
         <label>
           Difficulty{' '}
@@ -189,9 +199,13 @@ const AirHockey: React.FC = () => {
           public database. Shared records stay there after you reset or opt out.
         </label>
       )}
-      <Insights
+      <AnalyticsPanel
+        show={panel}
+        onHide={() => setPanel(false)}
         matches={matches}
+        score={score}
         shared={config !== null && sharing}
+        config={config}
         onReset={() => {
           resetData();
           recorder.current = new Recorder();
@@ -199,7 +213,6 @@ const AirHockey: React.FC = () => {
           setMatches([]);
         }}
       />
-      {config && <Everyone config={config} mine={matches} />}
     </div>
   );
 };

@@ -1,4 +1,4 @@
-import { compare } from './Everyone';
+import { compare } from './compare';
 import { fromFields, setSharing, shareMatch, toFields } from './share';
 import type { Match } from './stats';
 
