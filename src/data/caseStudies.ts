@@ -18,44 +18,44 @@ const repo = 'https://github.com/JordanPat/JordansSite/blob/dev';
 export const caseStudies: CaseStudy[] = [
   {
     id: 'game-analytics',
-    title: 'Behavioral analytics for a browser game',
-    summary: 'Instrumenting an air hockey demo to show the path from raw events to explained metrics.',
+    title: 'Analytics for the air hockey demo',
+    summary: 'How matches in the browser game become stats a player can check.',
     problem:
-      'Show data and ML engineering in a form a visitor can try: play a game, then see what the data says about how they played and how each number is worked out.',
+      'I wanted to show my data science and analytics work with something a visitor can try. You play a match, look at your stats and read how each one is calculated.',
     constraints: [
-      'A static site with no application server.',
-      'No personal data, and no cost beyond free tiers.',
-      'Little traffic, so every figure has to be honest about small samples.',
+      'The site is static, with no application server.',
+      'I didn’t want to collect personal data or pay for infrastructure.',
+      'Traffic is low, so small samples have to be obvious.',
     ],
-    role: 'Product direction, design decisions and review. Implemented with Claude Code as a coding assistant.',
+    role: 'I set the direction, made the design decisions and reviewed the results. The code was written with Claude Code.',
     architecture: [
-      'A physics simulation, separate from the interface, emits events',
-      'A recorder builds one versioned record per match, with a row per shot',
-      'Records are kept in the browser and shared through Firestore’s REST API',
-      'Security rules check writes, and every record is checked again on read',
-      'Metrics are computed in the browser and explained on flip cards',
+      'The physics simulation emits events and knows nothing about the interface.',
+      'A recorder turns them into one versioned record per match, with a row per shot.',
+      'Records stay in the browser and, unless you opt out, go to Firestore over its REST API.',
+      'Database rules check each write, and the site checks each record again when reading it.',
+      'The browser computes the metrics.',
     ],
     decisions: [
       {
-        choice: 'A random ID in the browser instead of IP addresses',
-        tradeoff: 'Avoids collecting personal data, but counts one person on two devices as two players.',
+        choice: 'Random IDs, no IP addresses',
+        tradeoff: 'I collect no personal data. Someone on two devices counts as two players.',
       },
       {
-        choice: 'Firestore’s REST API instead of the Firebase SDK',
-        tradeoff: 'A much smaller download, with record encoding written and tested by hand.',
+        choice: 'No Firebase SDK',
+        tradeoff: 'The download is much smaller, and I have to encode and test records myself.',
       },
       {
-        choice: 'Explainable statistics before trained models',
-        tradeoff: 'Useful from the first match. Expected goals and similar models wait for enough shots.',
+        choice: 'Simple statistics first',
+        tradeoff: 'They work from the first match. Expected goals has to wait until there are enough shots.',
       },
       {
-        choice: 'Separate test and live databases',
-        tradeoff: 'Test plays stay out of visitors’ numbers, at the cost of a second project to maintain.',
+        choice: 'A separate test database',
+        tradeoff: 'My test games stay out of visitors’ numbers, but there is a second project to maintain.',
       },
     ],
     outcome:
-      'A working pipeline covering instrumentation, storage, validation and presentation. There is not yet enough real play to draw conclusions about players.',
-    next: 'A nearest-neighbor opponent and an expected goals model, tested on whole matches held out from training.',
+      'Recording, storage, validation and display work end to end in testing. There hasn’t been enough real play to say anything about players yet.',
+    next: 'A nearest-neighbor opponent and an expected goals model, both tested on matches held out from training.',
     links: [
       { label: 'Play the demo', url: '#demo' },
       { label: 'Data spec', url: `${repo}/docs/game-analytics.md` },

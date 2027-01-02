@@ -181,12 +181,6 @@ const AirHockey: React.FC = () => {
   return (
     <div className="game-layout">
     <div className="game">
-      <p className="game-note d-lg-none">
-        Your matches are analyzed as you play.{' '}
-        <button type="button" className="btn btn-link" onClick={() => setPanel(true)}>
-          Open match analytics
-        </button>
-      </p>
       <div className="game-controls">
         <label className="level">
           Difficulty: <strong>{difficulty}</strong>
@@ -225,7 +219,7 @@ const AirHockey: React.FC = () => {
       </div>
       <p role="status">
         You {score.player} : {score.cpu} Computer
-        {result && (result === 'player' ? ' — you win!' : ' — the computer wins.')}
+        {result && (result === 'player' ? '. You win.' : '. The computer wins.')}
       </p>
       <div className="table-wrap">
         <canvas

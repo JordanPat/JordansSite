@@ -15,7 +15,7 @@ export const methods = {
   },
   winRate: {
     technique: 'Wilson score interval',
-    how: 'A 95% range around wins / finished matches. Unlike the simple normal approximation, it stays between 0 and 100% and behaves with very few matches.',
+    how: 'A 95% range around wins / finished matches. It stays between 0 and 100% even with very few matches.',
     limits: 'Assumes matches are independent. Practice and repeat players break that.',
     source: 'src/game/stats.ts',
   },
@@ -39,7 +39,7 @@ export const methods = {
   },
   position: {
     technique: 'Time-weighted occupancy grid',
-    how: 'Each simulation step adds its duration to one cell of a 3 × 3 grid over your half, giving a heatmap of time rather than of samples.',
+    how: 'Each simulation step adds its duration to one cell of a 3 × 3 grid over your half, so the heatmap shows time spent.',
     limits: 'A coarse grid, which keeps records small at the cost of detail.',
     source: 'src/game/stats.ts',
   },
@@ -52,7 +52,7 @@ export const methods = {
   adaptive: {
     technique: 'Behaviour profiling mapped to opponent parameters',
     how: 'Your shot speed, attack rate, forward play, side preference and lunging set the computer’s speed, eagerness, waiting position and how hard it drives through the puck.',
-    limits: 'Imitates your tendencies with a hand-written mapping. It is not a model trained on your moves.',
+    limits: 'A hand-written mapping of your habits. No model is trained on your moves.',
     source: 'src/game/analytics.ts',
   },
   pipeline: {

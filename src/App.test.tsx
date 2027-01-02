@@ -14,7 +14,7 @@ test('renders the hero with contact links', () => {
 test('expands a role', () => {
   const { getByRole, queryByText } = render(<App />);
   expect(queryByText(/Kafka data streaming/)).not.toBeInTheDocument();
-  fireEvent.click(getByRole('button', { name: /Lockheed Martin \| Full Stack/ }));
+  fireEvent.click(getByRole('button', { name: /Lockheed Martin, Full Stack/ }));
   expect(queryByText(/Kafka data streaming/)).toBeInTheDocument();
 });
 

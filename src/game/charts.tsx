@@ -18,8 +18,8 @@ export const WinRates: React.FC<{ rows: Summary['byDifficulty'] }> = ({ rows }) 
       {rows.map(({ difficulty, n, wins, interval }) => (
         <tr key={difficulty}>
           <td>{difficulty}</td>
-          <td>{n ? `${wins} of ${n}` : '—'}</td>
-          <td>{n ? `${percent(interval[0])} to ${percent(interval[1])}` : '—'}</td>
+          <td>{n ? `${wins} of ${n}` : 'none yet'}</td>
+          <td>{n ? `${percent(interval[0])} to ${percent(interval[1])}` : 'none yet'}</td>
         </tr>
       ))}
     </tbody>

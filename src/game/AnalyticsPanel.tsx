@@ -33,12 +33,12 @@ const Opponent: React.FC<{ matches: Match[] }> = ({ matches }) => {
   const { speed, engage, home, charge } = adaptiveProfile(matches);
   return (
     <>
-      <p>Your mirror would play like this:</p>
+      <p>On adaptive, the computer:</p>
       <ul>
-        <li>Paddle speed {speed} (medium is 280)</li>
-        <li>Chases pucks slower than {engage} (medium is 320)</li>
-        <li>Waits {home.y} from its goal (medium is 75)</li>
-        <li>Drives {charge} through the puck (medium is 0)</li>
+        <li>moves its paddle at {speed} (medium is 280)</li>
+        <li>chases pucks slower than {engage} (medium is 320)</li>
+        <li>waits {home.y} from its goal (medium is 75)</li>
+        <li>drives {charge} through the puck (medium is 0)</li>
       </ul>
     </>
   );
