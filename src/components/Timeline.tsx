@@ -25,7 +25,7 @@ const Entry: React.FC<{ role: Role; selected: string[]; startOpen: boolean }> = 
     >
       <h3>
         <button type="button" aria-expanded={open}>
-          {role.company} | {role.title}
+          {role.company}, {role.title}
         </button>
       </h3>
       <p className="muted">{role.dates}</p>
@@ -37,7 +37,7 @@ const Entry: React.FC<{ role: Role; selected: string[]; startOpen: boolean }> = 
           ))}
         </ul>
       )}
-      <p className="tags">{role.tags.join(' · ')}</p>
+      <p className="tags">{role.tags.join(', ')}</p>
     </li>
   );
 };

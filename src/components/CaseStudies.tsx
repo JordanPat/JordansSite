@@ -4,7 +4,7 @@ import { caseStudies } from '../data/caseStudies';
 const CaseStudies: React.FC = () => (
   <>
     {caseStudies.map((study) => (
-      <article key={study.id} className="panel case-study">
+      <article key={study.id} className="case-study">
         <h3>{study.title}</h3>
         <p>{study.summary}</p>
         <details>

@@ -13,7 +13,7 @@ import Timeline from './components/Timeline';
 import Toc from './components/Toc';
 import { tabs, useTab } from './components/useTab';
 import { careerYears } from './data/career';
-import { education, highlights, profile, school, speaking } from './data/resume';
+import { education, profile, school, speaking, summary } from './data/resume';
 
 // Downloaded only if a visitor opens the Game tab.
 const AirHockey = lazy(() => import('./game/AirHockey'));
@@ -40,10 +40,6 @@ const App: React.FC = () => {
                 <li><a href={profile.linkedin}>LinkedIn</a></li>
                 <li><a href={profile.github}>GitHub</a></li>
               </ul>
-              <p className="cta">
-                <a className="btn btn-light btn-sm" href="#resume">View resume</a>
-                <a className="btn btn-outline-light btn-sm" href="#demo">Try the demo</a>
-              </p>
             </div>
           </div>
         </Container>
@@ -70,19 +66,7 @@ const App: React.FC = () => {
           <div className="with-toc">
             <Toc />
             <div>
-              <p className="summary">{profile.summary}</p>
-              <ul className="highlights">
-                <li>
-                  <strong>{careerYears()}+ years</strong>
-                  <span>of software, data and ML engineering</span>
-                </li>
-                {highlights.map(({ value, label }) => (
-                  <li key={value}>
-                    <strong>{value}</strong>
-                    <span>{label}</span>
-                  </li>
-                ))}
-              </ul>
+              <p className="summary">{summary(careerYears())}</p>
               <Section id="skills" title="Skills">
                 <SkillFilter selected={picked} onSelect={setPicked} />
               </Section>
@@ -97,7 +81,7 @@ const App: React.FC = () => {
               </Section>
               <Section id="speaking" title="Speaking">
                 {speaking.map(({ title, detail, points, link }) => (
-                  <article key={title} className="panel">
+                  <article key={title}>
                     <h3>{title}</h3>
                     <p>{detail}</p>
                     {points && (
@@ -139,10 +123,9 @@ const App: React.FC = () => {
         {tab === 'demo' && (
           <Section id="air-hockey" title="Air Hockey">
             <p>
-              A browser game inspired by my air hockey project. Its opponent follows simple rules to
-              predict the puck’s path and is not the trained agent; on adaptive, those rules are tuned
-              to how you play. The first to 5 points wins, and a puck held in one half for 7 seconds is
-              served again.
+              A screen version of my air hockey project. The opponent predicts the puck’s path with
+              simple rules; it isn’t the trained agent. On adaptive, those rules are tuned to how you
+              play. First to 5 wins, and a puck stuck in one half for 7 seconds is served again.
             </p>
             <Suspense fallback={<p>Loading…</p>}>
               <AirHockey />
@@ -152,17 +135,6 @@ const App: React.FC = () => {
       </Container>
 
       {tab === 'resume' && <PrintResume />}
-
-      <footer className="footer">
-        <Container className="site">
-          <p>Interested in working together?</p>
-          <ul className="contact">
-            <li><a href={`mailto:${profile.email}`}>Email me</a></li>
-            <li><a href={profile.linkedin}>LinkedIn</a></li>
-            <li><a href={profile.github}>GitHub</a></li>
-          </ul>
-        </Container>
-      </footer>
     </div>
   );
 };

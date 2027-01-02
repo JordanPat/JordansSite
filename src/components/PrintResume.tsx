@@ -1,5 +1,5 @@
 import React from 'react';
-import { education, experience, profile, projects, school, skills, speaking } from '../data/resume';
+import { education, experience, profile, projects, school, skills, speaking, summary } from '../data/resume';
 import { careerYears } from '../data/career';
 
 // Only visible when printing, which is how the PDF is made. Built from the same data as the site.
@@ -9,7 +9,7 @@ const PrintResume: React.FC = () => (
     <p>{profile.headline}</p>
     <p>{[profile.email, profile.linkedin, profile.github].join(' · ')}</p>
     <h2>Summary</h2>
-    <p>{careerYears()}+ years in software, data and ML engineering. {profile.summary}</p>
+    <p>{summary(careerYears())}</p>
     <h2>Technical skills</h2>
     {skills.map(({ group, items }) => (
       <p key={group}><strong>{group}:</strong> {items}</p>
