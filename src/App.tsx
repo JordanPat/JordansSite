@@ -1,58 +1,144 @@
-import React from 'react';
+import React, { Suspense, lazy, useState } from 'react';
+import { Container } from 'react-bootstrap';
+import 'bootstrap/dist/css/bootstrap.min.css';
 import './App.css';
-import { Container, Row, Col } from 'react-bootstrap';
+import CaseStudies from './components/CaseStudies';
+import InjectionDemo from './components/InjectionDemo';
+import FullResume from './components/FullResume';
+import PrintResume from './components/PrintResume';
+import Projects from './components/Projects';
+import Section from './components/Section';
+import SkillFilter from './components/SkillFilter';
+import ThemeToggle from './components/ThemeToggle';
+import Timeline from './components/Timeline';
+import Toc from './components/Toc';
+import { tabs, useTab } from './components/useTab';
+import { careerYears } from './data/career';
+import { education, profile, school, speaking, summary } from './data/resume';
 
-import { Route, Routes } from 'react-router-dom';
-
-import Navigation from './components/Navigation';
-import Home from './pages/Home';
-import CV from './pages/CV';
-import Contact from './pages/Contact';
+// Downloaded only if a visitor opens the Game tab.
+const AirHockey = lazy(() => import('./game/AirHockey'));
 
 const App: React.FC = () => {
+  const tab = useTab();
+  const [picked, setPicked] = useState<string[]>([]);
+
   return (
-    <>
-    
-    <Container fluid>
-      {/* title/subtitle */}
-      <Row className="" style={{ paddingTop: "2em" }}>
-        <Col className="text-center">
-          <h1>Jordan Barrilleaux</h1>
-          <h2 className="">Portfolio</h2>
-        </Col>
-      </Row>
+    <div className={`page-${tab}`}>
+      <header className="hero">
+        <Container className="site">
+          <div className="hero-body">
+            <img className="headshot" src="/imgs/headshot.png" alt={profile.name} width={320} height={400} />
+            <div className="hero-text">
+              <div className="hero-top">
+                <h1>{profile.name}</h1>
+                <ThemeToggle />
+              </div>
+              <p className="lead">{profile.headline}</p>
+              <p className="degrees">{[...education.map(({ short }) => short), school].join(' · ')}</p>
+              <ul className="contact">
+                <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+                <li><a href={profile.linkedin}>LinkedIn</a></li>
+                <li><a href={profile.github}>GitHub</a></li>
+              </ul>
+            </div>
+          </div>
+        </Container>
+      </header>
 
-      {/* nav bar */}
-      <Row className="" style={{padding:"4em"}}>
-        <Col>
-          <Navigation></Navigation>
-        </Col>
-      </Row>
-      
-      <Routes>
-        <Route path="/pages/CV" element={<CV/>} />
-        <Route path="/pages/Contact" element={<Contact/>} />
-        <Route path="/pages/Home" element={<Home/>} />
-        <Route path="/" element={<Home/>} />
-        <Route path="*" element={<>404 not found</>} />
-      </Routes>
-
-    </Container>  
-
-    {/* <!-- Footer --> */}
-    <Container fluid style={{backgroundColor:"lightgray"}}>
-      <Row style={{}}>
-        <Col className="text-center" style={{ paddingTop:"2em", paddingBottom:"2em"}}> 
-            <a href="https://www.linkedin.com/in/jordan-barrilleaux-926b27155/" style={{}}>
-              <img alt="linked in logo" src="https://content.linkedin.com/content/dam/me/business/en-us/amp/brand-site/v2/bg/LI-Bug.svg.original.svg"/>
+      <nav className="tab-bar">
+        <Container className="site">
+          {tabs.map(({ id, title }) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              aria-current={tab === id ? 'page' : undefined}
+              // Clicking the current tab doesn't change the hash, so scroll up here.
+              onClick={() => tab === id && window.scrollTo(0, 0)}
+            >
+              {title}
             </a>
-        </Col>
-      </Row>
-    </Container>
+          ))}
+        </Container>
+      </nav>
 
-</>
-  
+      <Container as="main" className="site">
+        {tab === 'home' && (
+          <div className="with-toc">
+            <Toc />
+            <div>
+              <p className="summary">{summary(careerYears())}</p>
+              <Section id="skills" title="Skills">
+                <SkillFilter selected={picked} onSelect={setPicked} />
+              </Section>
+              <Section id="experience" title="Experience">
+                <Timeline selected={picked} />
+              </Section>
+              <Section id="case-studies" title="Case studies">
+                <CaseStudies />
+              </Section>
+              <Section id="projects" title="Projects">
+                <Projects selected={picked} />
+              </Section>
+              <Section id="speaking" title="Speaking">
+                {speaking.map(({ title, detail, points, link }) => (
+                  <article key={title}>
+                    <h3>{title}</h3>
+                    <p>{detail}</p>
+                    {points && (
+                      <ul>
+                        {points.map((point) => (
+                          <li key={point}>{point}</li>
+                        ))}
+                      </ul>
+                    )}
+                    {link && (
+                      <p>
+                        <a href={link.url}>{link.label}</a>
+                      </p>
+                    )}
+                  </article>
+                ))}
+              </Section>
+              <Section id="education" title="Education">
+                {education.map(({ degree, projects }) => (
+                  <article key={degree}>
+                    <h3>{degree}</h3>
+                    <p className="muted">{school}</p>
+                    <ul>
+                      {projects.map((project) => (
+                        <li key={project}>{project}</li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
+              </Section>
+              <InjectionDemo />
+            </div>
+          </div>
+        )}
+        {tab === 'resume' && (
+          <Section id="full-resume" title="Full Resume">
+            <FullResume />
+          </Section>
+        )}
+        {tab === 'demo' && (
+          <Section id="air-hockey" title="Air Hockey">
+            <p className="demo-intro">
+              A screen version of my air hockey project. The opponent predicts the puck’s path with
+              simple rules; it isn’t the trained agent. On adaptive, those rules are tuned to how you
+              play. First to 5 wins, and a puck stuck in one half for 7 seconds is served again.
+            </p>
+            <Suspense fallback={<p>Loading…</p>}>
+              <AirHockey />
+            </Suspense>
+          </Section>
+        )}
+      </Container>
+
+      {tab === 'resume' && <PrintResume />}
+    </div>
   );
-}
+};
 
 export default App;

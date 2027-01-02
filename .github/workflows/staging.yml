@@ -28,6 +28,8 @@ jobs:
         run: yarn build
         env:
           VITE_GA_ID: ${{ secrets.GA_MEASUREMENT_ID_STAGING }}
+          VITE_FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID_TEST }}
+          VITE_FIREBASE_API_KEY: ${{ vars.FIREBASE_API_KEY_TEST }}
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@v3
         with:

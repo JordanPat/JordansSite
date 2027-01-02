@@ -1,0 +1,52 @@
+# Short-lived preview channel per branch, for review before a PR to `dev`.
+# Preview URLs are public. Re-run the job (or "Run workflow") to bring one back.
+name: Firebase Deploy (branch preview)
+
+on:
+  push:
+    branches:
+      - 'feat/**'
+      - 'fix/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  firebase-deploy-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: '20'
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+      - name: Test
+        run: yarn test
+      # No VITE_GA_ID: review visits should not show up in analytics.
+      - name: Build
+        run: yarn build
+        env:
+          VITE_FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID_TEST }}
+          VITE_FIREBASE_API_KEY: ${{ vars.FIREBASE_API_KEY_TEST }}
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v3
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      - name: Deploy to preview channel
+        env:
+          # Passed through env so a branch name is never run as shell code.
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          channel="br-$(printf '%s' "$BRANCH" | tr -c 'a-zA-Z0-9' '-' | cut -c1-30)"
+          npx firebase-tools@13 hosting:channel:deploy "$channel" \
+            -P live --only jordanportfoliosite --expires 1d --json > deploy.json \
+            || { cat deploy.json; exit 1; }
+          url=$(jq -er '.result[].url' deploy.json)
+          echo "Preview (expires in 1 day): $url" | tee -a "$GITHUB_STEP_SUMMARY"
