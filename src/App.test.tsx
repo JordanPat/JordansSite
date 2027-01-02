@@ -155,3 +155,11 @@ test('several skills highlight anything using at least one of them', () => {
   expect(getByRole('button', { name: /Full Stack/ }).closest('li')).toHaveClass('is-dimmed');
   expect(getByRole('button', { name: /Astrion/ }).closest('li')).toHaveClass('is-match');
 });
+
+test('clicking the current tab scrolls to the top', () => {
+  const scroll = vi.fn();
+  vi.stubGlobal('scrollTo', scroll);
+  const { getByRole } = open('#home');
+  fireEvent.click(getByRole('link', { name: 'Home' }));
+  expect(scroll).toHaveBeenCalledWith(0, 0);
+});

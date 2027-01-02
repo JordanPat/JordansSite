@@ -52,7 +52,13 @@ const App: React.FC = () => {
       <nav className="tab-bar">
         <Container className="site">
           {tabs.map(({ id, title }) => (
-            <a key={id} href={`#${id}`} aria-current={tab === id ? 'page' : undefined}>
+            <a
+              key={id}
+              href={`#${id}`}
+              aria-current={tab === id ? 'page' : undefined}
+              // Clicking the current tab doesn't change the hash, so scroll up here.
+              onClick={() => tab === id && window.scrollTo(0, 0)}
+            >
               {title}
             </a>
           ))}
