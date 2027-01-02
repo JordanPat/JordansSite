@@ -13,7 +13,12 @@ const FullResume: React.FC = () => (
       </a>
     </p>
     <p className="muted">For the PDF, choose “Save as PDF” in the print window.</p>
-    <iframe title="Resume" src={`${resumeDoc}?embedded=true`} className="resume-frame" />
+    <p className="phone-note d-md-none">
+      The embedded resume is hidden on small screens.{' '}
+      <a href={resumeDoc} target="_blank" rel="noreferrer">Open it in a new tab</a> or visit on a
+      computer.
+    </p>
+    <iframe title="Resume" src={`${resumeDoc}?embedded=true`} className="resume-frame d-none d-md-block" loading="lazy" />
   </>
 );
 

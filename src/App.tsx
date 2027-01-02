@@ -3,6 +3,7 @@ import { Container } from 'react-bootstrap';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './App.css';
 import CaseStudies from './components/CaseStudies';
+import InjectionDemo from './components/InjectionDemo';
 import FullResume from './components/FullResume';
 import PrintResume from './components/PrintResume';
 import Projects from './components/Projects';
@@ -112,6 +113,7 @@ const App: React.FC = () => {
                   </article>
                 ))}
               </Section>
+              <InjectionDemo />
             </div>
           </div>
         )}
@@ -122,7 +124,7 @@ const App: React.FC = () => {
         )}
         {tab === 'demo' && (
           <Section id="air-hockey" title="Air Hockey">
-            <p>
+            <p className="demo-intro">
               A screen version of my air hockey project. The opponent predicts the puck’s path with
               simple rules; it isn’t the trained agent. On adaptive, those rules are tuned to how you
               play. First to 5 wins, and a puck stuck in one half for 7 seconds is served again.

@@ -74,6 +74,7 @@ const AirHockey: React.FC = () => {
   // Nothing moves until the player asks it to.
   const [started, setStarted] = useState(false);
   const running = useRef(false);
+  const [inMatch, setInMatch] = useState(false);
   running.current = started;
   // Rebuilt at the start of each match, so the opponent doesn't change mid-match.
   const adaptive = useRef(adaptiveProfile(matches));
@@ -97,14 +98,21 @@ const AirHockey: React.FC = () => {
     recorder.current = new Recorder();
     game.current = newGame();
     setStarted(false);
+    setInMatch(false);
   };
 
   const start = () => {
     if (winner(game.current)) restart();
-    adaptive.current = adaptiveProfile(loadMatches());
-    target.current = { x: WIDTH / 2, y: HEIGHT - 75 };
+    // Resuming keeps the same opponent and paddle position.
+    if (!inMatch) {
+      adaptive.current = adaptiveProfile(loadMatches());
+      target.current = { x: WIDTH / 2, y: HEIGHT - 75 };
+    }
     setStarted(true);
+    setInMatch(true);
     canvas.current?.focus({ preventScroll: true });
+    // On a small screen, bring the whole table into view.
+    canvas.current?.scrollIntoView?.({ block: 'nearest' });
   };
 
   // Leaving the tab or closing the page ends the match in progress.
@@ -217,10 +225,23 @@ const AirHockey: React.FC = () => {
           Restart
         </button>
       </div>
-      <p role="status">
-        You {score.player} : {score.cpu} Computer
-        {result && (result === 'player' ? '. You win.' : '. The computer wins.')}
-      </p>
+      <div className="score-bar">
+        <p role="status">
+          You {score.player} : {score.cpu} Computer
+          {result && (result === 'player' ? '. You win.' : '. The computer wins.')}
+        </p>
+        <button
+          type="button"
+          className="btn btn-sm btn-outline-secondary"
+          onClick={() => setStarted(false)}
+          disabled={!started || result !== null}
+        >
+          Pause
+        </button>
+        <button type="button" className="panel-tab d-lg-none" aria-haspopup="dialog" onClick={() => setPanel(true)}>
+          Analytics
+        </button>
+      </div>
       <div className="table-wrap">
         <canvas
           ref={canvas}
@@ -234,15 +255,12 @@ const AirHockey: React.FC = () => {
         />
         {(!started || result) && (
           <button type="button" className="play-overlay" onClick={start} disabled={cooling}>
-            {result ? (cooling ? 'Match over' : 'Play again') : 'Click to play'}
+            {result ? (cooling ? 'Match over' : 'Play again') : inMatch ? 'Resume' : 'Click to play'}
           </button>
         )}
       </div>
       <WinChance score={score} />
       </div>
-      <button type="button" className="panel-tab d-lg-none" aria-haspopup="dialog" onClick={() => setPanel(true)}>
-        Analytics
-      </button>
       <AnalyticsPanel
         show={panel && !wide}
         wide={wide}

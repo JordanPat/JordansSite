@@ -1,6 +1,8 @@
 import React from 'react';
 import { fireEvent, render, within } from '@testing-library/react';
 import App from './App';
+import { DEMO_PROMPT } from './components/InjectionDemo';
+import indexHtml from '../index.html?raw';
 import { careerYears } from './data/career';
 import { education, projects } from './data/resume';
 
@@ -162,4 +164,34 @@ test('clicking the current tab scrolls to the top', () => {
   const { getByRole } = open('#home');
   fireEvent.click(getByRole('link', { name: 'Home' }));
   expect(scroll).toHaveBeenCalledWith(0, 0);
+});
+
+test('a match can be paused and resumed', async () => {
+  screenIsWide(false);
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+  const { findByRole, getByRole } = open('#demo');
+  fireEvent.click(await findByRole('button', { name: 'Click to play' }));
+  fireEvent.click(getByRole('button', { name: 'Pause' }));
+  fireEvent.click(getByRole('button', { name: 'Resume' }));
+  expect(getByRole('button', { name: 'Pause' })).toBeEnabled();
+});
+
+test('the Resume tab tells phone users how to read the document', () => {
+  const { getByRole, getByTitle } = open('#resume');
+  expect(getByRole('link', { name: 'Open it in a new tab' })).toBeInTheDocument();
+  expect(getByTitle('Resume')).toHaveClass('d-none', 'd-md-block');
+});
+
+test('search and link-preview tags point at the live site', () => {
+  const head = new DOMParser().parseFromString(indexHtml, 'text/html').head;
+  expect(head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://jordanbarrilleaux.com/');
+  expect(head.querySelector('meta[property="og:image"]')?.getAttribute('content')).toMatch(/preview\.png$/);
+  const person = JSON.parse(head.querySelector('script[type="application/ld+json"]')!.textContent!);
+  expect(person['@type']).toBe('Person');
+});
+
+test('the prompt injection example is visible, and the same with or without JavaScript', () => {
+  const { getByText } = render(<App />);
+  expect(getByText(DEMO_PROMPT)).toBeVisible();
+  expect(indexHtml).toContain(DEMO_PROMPT);
 });
