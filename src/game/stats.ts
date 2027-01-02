@@ -68,7 +68,10 @@ function write(store: Store, key: string, value: string) {
 }
 
 // randomUUID is missing on plain http, such as testing from a phone on the local network.
-const randomId = () => crypto.randomUUID?.() ?? Math.random().toString(36).slice(2);
+// getRandomValues works there too.
+const randomId = () =>
+  crypto.randomUUID?.() ??
+  Array.from(crypto.getRandomValues(new Uint32Array(4)), (n) => n.toString(16).padStart(8, '0')).join('');
 
 function idFrom(store: Store, key: string): string {
   const saved = read(store, key);

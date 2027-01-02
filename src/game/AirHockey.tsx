@@ -6,7 +6,7 @@ import { adaptiveProfile, playStyle } from './analytics';
 import AnalyticsPanel from './AnalyticsPanel';
 import { useWide } from './useWide';
 import WinChance from './WinChance';
-import { config, isSharing, setSharing, shareMatch } from './share';
+import { config, countMatches, isSharing, setSharing, shareMatch } from './share';
 import { Input, Recorder, loadMatches, resetData } from './stats';
 
 const DT = 1 / 120;
@@ -56,6 +56,11 @@ const AirHockey: React.FC = () => {
   const [showPrediction, setShowPrediction] = useState(false);
   const [score, setScore] = useState({ player: 0, cpu: 0 });
   const [matches, setMatches] = useState(loadMatches);
+  // Shared matches from all visitors. Stays hidden without a database or if it can't be read.
+  const [total, setTotal] = useState<number | null>(null);
+  useEffect(() => {
+    if (config) countMatches(config).then(setTotal, () => {});
+  }, []);
   const recorder = useRef(new Recorder());
   const [sharing, setShared] = useState(isSharing);
   const [panel, setPanel] = useState(false);
@@ -89,7 +94,9 @@ const AirHockey: React.FC = () => {
     });
     if (match) {
       setMatches(loadMatches());
-      void shareMatch(match);
+      void shareMatch(match).then((stored) => {
+        if (stored) setTotal((n) => (n === null ? n : n + 1));
+      });
     }
   };
 
@@ -224,6 +231,11 @@ const AirHockey: React.FC = () => {
         <button type="button" className="btn btn-sm btn-outline-secondary" onClick={restart}>
           Restart
         </button>
+        {total !== null && (
+          <p className="muted level-note">
+            {total.toLocaleString()} {total === 1 ? 'game' : 'games'} played by visitors
+          </p>
+        )}
       </div>
       <div className="score-bar">
         <p role="status">
