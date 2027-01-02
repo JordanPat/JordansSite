@@ -4,11 +4,15 @@ import { resumeDoc } from '../data/resume';
 // The published Google Doc, so edits to the doc show up without a deploy.
 const FullResume: React.FC = () => (
   <>
-    <p>
-      <a className="btn btn-primary" href={resumeDoc} target="_blank" rel="noreferrer">
+    <p className="resume-actions">
+      <button type="button" className="btn btn-primary" onClick={() => window.print()}>
+        Download PDF
+      </button>
+      <a className="btn btn-outline-secondary" href={resumeDoc} target="_blank" rel="noreferrer">
         Open in a new tab
       </a>
     </p>
+    <p className="muted">For the PDF, choose “Save as PDF” in the print window.</p>
     <iframe title="Resume" src={`${resumeDoc}?embedded=true`} className="resume-frame" />
   </>
 );

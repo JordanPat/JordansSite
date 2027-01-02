@@ -4,12 +4,12 @@ import siteImages from '../siteImages.json';
 
 export const profile = {
   name: 'Jordan P. Barrilleaux',
-  headline: 'AI/ML Engineer | Agentic Systems | Data & ML Infrastructure',
+  headline: 'AI/ML Engineering Lead | Agentic Systems | Data & ML Infrastructure',
   email: 'Jordanpbarrilleaux@gmail.com',
   github: 'https://github.com/JordanPat',
   linkedin: 'https://www.linkedin.com/in/jordan-barrilleaux-engineer',
   summary:
-    'AI/ML engineer with 11 years of experience in software, data and machine learning engineering. Lead engineer on an agentic AI platform, now in alpha, built for a governed environment in which people review agent output. Point of contact for agentic AI and manager of three engineers.',
+    'I lead engineering work from architecture to production. I am the sole architect and primary author of an agentic AI system on Amazon Bedrock, built so that people review what agents produce. I manage three engineers, serve as my program’s point of contact for agentic AI, and bring deep data engineering experience to applied ML.',
 };
 
 export const skills = [
@@ -31,14 +31,14 @@ export interface Role {
 export const experience: Role[] = [
   {
     company: 'Booz Allen Hamilton',
-    title: 'Lead Data Scientist (previously Lead Data Engineer)',
+    title: 'AI/ML Engineering Lead',
     dates: 'October 2025 – Present',
     tags: ['LangGraph', 'Amazon Bedrock', 'MCP', 'Python', 'AWS', 'Terraform', 'CI/CD', 'Apache Spark', 'Databricks', 'Scala', 'NLP', 'Machine Learning'],
     bullets: [
-      'Lead development of a multi-agent LangGraph system on Amazon Bedrock that turns tickets into researched design pages, story breakdowns and code commits for human review. The system is in alpha and used in PI planning, with mostly positive early results on time saved.',
+      'Sole architect and primary author of a multi-agent LangGraph system on Amazon Bedrock that turns tickets into researched design pages, story breakdowns and merge requests for human review. The system is in production and used in PI planning, with mostly positive early results on time saved.',
       'Manage three direct reports in software and data science, and provide technical direction and code review across the wider team.',
       'Direct the modernization of Scala, Python, Spark and Databricks pipelines.',
-      'Built MCP servers for issue tracking, wiki, source control and cloud services, and restricted each agent role to a defined set of tools.',
+      'Built MCP servers that connect agents to a range of development tools, and restricted each agent role to a defined set of tools.',
       'Designed a fail-closed dry-run mode that intercepts agent writes and logs each one as an auditable event.',
       'Deployed a LiteLLM model gateway on ECS Fargate with Terraform to track usage and spend.',
       'Published reusable GitLab CI/CD templates and added type-check, pre-commit and test gates.',
@@ -155,7 +155,7 @@ export interface Project {
   description: string;
   tags: string[];
   details?: string[];
-  link?: string;
+  links?: { label: string; url: string }[];
   images?: string[];
 }
 
@@ -165,7 +165,11 @@ export const projects: Project[] = [
     description: 'Agent trained in OpenAI Gym on a vision-based state representation (OpenCV, PyTorch/TensorFlow).',
     tags: ['Machine Learning', 'Python', 'OpenCV', 'PyTorch', 'TensorFlow'],
     details: ['Machine learning paddle arm built with TensorFlow and Python', 'PID-controlled opponent paddle', 'Computer vision puck tracking with OpenCV', 'Arduino-controlled servo system'],
-    link: 'https://github.com/ChargerAirHockey?tab=repositories',
+    links: [
+      { label: 'Play the browser demo', url: '#demo' },
+      { label: 'Analytics case study', url: '#case-studies' },
+      { label: 'Source', url: 'https://github.com/ChargerAirHockey?tab=repositories' },
+    ],
     images: siteImages.mlAirHockey,
   },
   {
@@ -183,14 +187,14 @@ export const projects: Project[] = [
     description: 'Mobile timer app built with React Native and Firebase.',
     tags: ['React Native'],
     details: ['Starts a timer in as few as two taps'],
-    link: 'https://github.com/JordanPat/twoTapTimer',
+    links: [{ label: 'Source', url: 'https://github.com/JordanPat/twoTapTimer' }],
     images: siteImages.twoTapTimer,
   },
   {
     title: 'Pillow Fluffer 2000',
     description: 'Game built with C#, Unity and Maya.',
     tags: ['Unity'],
-    link: 'https://github.com/JordanPat/pillow_fluffer_2000',
+    links: [{ label: 'Source', url: 'https://github.com/JordanPat/pillow_fluffer_2000' }],
     images: siteImages.pillowFluffer,
   },
 ];
@@ -199,6 +203,6 @@ export const resumeDoc =
   'https://docs.google.com/document/d/e/2PACX-1vT_KO1q3L_Pd7GvuF7nQeYnNuwBa4GQAWeyLYhzHqUqgvOphz8zAahEZta7JMgtXP0I_tyJv1_96MFT/pub';
 
 export const highlights = [
-  { value: '11 years', label: 'of software, data and ML engineering' },
-  { value: 'Agentic AI', label: 'lead engineer on a multi-agent platform' },
+  { value: '50x', label: 'ingest speedup delivered on a high-volume data source' },
+  { value: 'In production', label: 'agentic AI system, as sole architect' },
 ];

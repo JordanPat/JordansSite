@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { experience, Role } from '../data/resume';
 import { highlightClass } from './highlight';
 
@@ -8,6 +8,11 @@ const Entry: React.FC<{ role: Role; selected: string | null; startOpen: boolean 
   startOpen,
 }) => {
   const [open, setOpen] = useState(startOpen);
+
+  // Picking a skill opens the roles that used it.
+  useEffect(() => {
+    if (selected && role.tags.includes(selected)) setOpen(true);
+  }, [selected, role.tags]);
 
   return (
     // The whole card toggles. The button inside keeps it reachable by keyboard and screen readers,

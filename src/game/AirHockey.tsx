@@ -166,6 +166,18 @@ const AirHockey: React.FC = () => {
 
   const result = winner({ ...game.current, score });
 
+  // A click meant for the paddle as the match ends shouldn't start another one.
+  const [cooling, setCooling] = useState(false);
+  useEffect(() => {
+    if (!result) return;
+    setCooling(true);
+    const timer = setTimeout(() => setCooling(false), 1500);
+    return () => {
+      clearTimeout(timer);
+      setCooling(false);
+    };
+  }, [result]);
+
   return (
     <div className="game-layout">
     <div className="game">
@@ -227,8 +239,8 @@ const AirHockey: React.FC = () => {
           onKeyDown={nudge}
         />
         {(!started || result) && (
-          <button type="button" className="play-overlay" onClick={start}>
-            {result ? 'Play again' : 'Click to play'}
+          <button type="button" className="play-overlay" onClick={start} disabled={cooling}>
+            {result ? (cooling ? 'Match over' : 'Play again') : 'Click to play'}
           </button>
         )}
       </div>

@@ -8,6 +8,11 @@ const Projects: React.FC<{ selected: string | null }> = ({ selected }) => (
     {projects.map((project) => (
       <Col key={project.title}>
         <Card className={`h-100 project ${highlightClass(project.tags, selected)}`}>
+          {!project.images && (
+            <div className="project-placeholder" aria-hidden="true">
+              {project.tags.slice(0, 3).join(' · ')}
+            </div>
+          )}
           {project.images && (
             <Carousel interval={null}>
               {project.images.map((image) => (
@@ -31,7 +36,13 @@ const Projects: React.FC<{ selected: string | null }> = ({ selected }) => (
                 </ul>
               </details>
             )}
-            {project.link && <a href={project.link}>View on GitHub</a>}
+            {project.links && (
+              <ul className="links">
+                {project.links.map(({ label, url }) => (
+                  <li key={label}><a href={url}>{label}</a></li>
+                ))}
+              </ul>
+            )}
           </Card.Body>
         </Card>
       </Col>

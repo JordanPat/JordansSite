@@ -13,6 +13,8 @@ const SkillFilter: React.FC<Props> = ({ selected, onSelect }) => {
   const count = (list: { tags: string[] }[]) =>
     list.filter((item) => selected && item.tags.includes(selected)).length;
 
+  const jump = (id: string) => document.getElementById(id)?.scrollIntoView();
+
   return (
     <>
       <p>Select a skill to highlight where I have used it.</p>
@@ -30,8 +32,22 @@ const SkillFilter: React.FC<Props> = ({ selected, onSelect }) => {
         ))}
       </div>
       <p role="status" className="muted">
-        {selected &&
-          `${selected}: ${count(experience)} role(s) and ${count(projects)} project(s) highlighted.`}
+        {selected && (
+          <>
+            {selected}:{' '}
+            <button type="button" className="match-count" onClick={() => jump('experience')}>
+              {count(experience)} role(s)
+            </button>{' '}
+            and{' '}
+            <button type="button" className="match-count" onClick={() => jump('projects')}>
+              {count(projects)} project(s)
+            </button>{' '}
+            highlighted.{' '}
+            <button type="button" className="match-count" onClick={() => onSelect(null)}>
+              Clear filter
+            </button>
+          </>
+        )}
       </p>
       <details>
         <summary>All technical skills</summary>
