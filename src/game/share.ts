@@ -80,12 +80,12 @@ export function fromFields(fields: Record<string, Value>): Match | null {
   }
 }
 
-/** Best effort: a failed upload never interrupts the game. */
-export async function shareMatch(match: Match, c: Config | null = config): Promise<void> {
-  if (!c || !isSharing()) return;
+/** Best effort: a failed upload never interrupts the game. True if the match was stored. */
+export async function shareMatch(match: Match, c: Config | null = config): Promise<boolean> {
+  if (!c || !isSharing()) return false;
   const id = `${match.sessionId}-${match.matchNumber}`;
   try {
-    await fetch(url(c, 'commit'), {
+    const response = await fetch(url(c, 'commit'), {
       method: 'POST',
       keepalive: true, // lets the request finish if the page is closing
       headers: { 'Content-Type': 'application/json' },
@@ -99,9 +99,30 @@ export async function shareMatch(match: Match, c: Config | null = config): Promi
         ],
       }),
     });
+    return response.ok;
   } catch {
-    /* offline or blocked */
+    return false; // offline or blocked
   }
+}
+
+/**
+ * How many matches have been shared. The rules cap a listing at 200, so this pages through
+ * them, one database read per match. Keep a running total instead if traffic grows.
+ */
+export async function countMatches(c: Config): Promise<number> {
+  let total = 0;
+  let pageToken = '';
+  do {
+    const page = pageToken && `&pageToken=${encodeURIComponent(pageToken)}`;
+    const response = await fetch(
+      `https://firestore.googleapis.com/v1/${root(c)}/matches?pageSize=200&mask.fieldPaths=v${page}&key=${c.apiKey}`,
+    );
+    if (!response.ok) throw new Error(`Firestore returned ${response.status}`);
+    const body: { documents?: unknown[]; nextPageToken?: string } = await response.json();
+    total += body.documents?.length ?? 0;
+    pageToken = body.nextPageToken ?? '';
+  } while (pageToken);
+  return total;
 }
 
 /** The 200 most recent matches from all players. */

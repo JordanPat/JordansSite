@@ -1,5 +1,5 @@
 import { compare } from './compare';
-import { fromFields, setSharing, shareMatch, toFields } from './share';
+import { countMatches, fromFields, setSharing, shareMatch, toFields } from './share';
 import type { Match } from './stats';
 
 const shot = { x: 1, y: 2, vx: 0, vy: -425, lunge: true, t: 1, outcome: 'goal' } as const;
@@ -41,4 +41,12 @@ test('compares your score once enough other players have one', () => {
     Array.from({ length: n }, (_, i) => ({ ...match, playerId: `p${i}`, shots: Array(5).fill({ ...shot, lunge: false }) }));
   expect(compare([match], [match, ...others(4)])).toEqual({ others: 4, below: null });
   expect(compare([match], others(5))).toEqual({ others: 5, below: 100 });
+});
+
+test('counts every shared match, a page at a time', async () => {
+  const pages = [{ documents: Array(200).fill({}), nextPageToken: 'a b' }, { documents: [{}, {}] }];
+  const get = vi.fn().mockImplementation(async () => ({ ok: true, json: async () => pages.shift() }));
+  vi.stubGlobal('fetch', get);
+  expect(await countMatches(config)).toBe(202);
+  expect(get.mock.calls[1][0]).toContain('pageToken=a%20b');
 });
