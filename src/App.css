@@ -158,6 +158,18 @@ main > .resume-section:first-child { margin-top: 0; }
 .share-choice { font-size: 0.8rem; color: var(--bs-secondary-color); }
 
 .analytics-panel { --bs-offcanvas-width: min(28rem, 100%); --bs-offcanvas-bg: var(--page); }
+/* A solid button, so closing the drawer is easy to spot in either color mode. */
+.analytics-panel .offcanvas-header .btn-close {
+  box-sizing: border-box;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border-radius: 6px;
+  opacity: 1;
+  filter: none;
+  background: #0369a1 url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' stroke='white' stroke-width='2.5' stroke-linecap='round'%3e%3cpath d='M3 3l10 10M13 3L3 13'/%3e%3c/svg%3e") center / 1rem no-repeat;
+}
 @media (min-width: 992px) {
   .game-layout { display: grid; grid-template-columns: minmax(0, 1fr) 24rem; gap: 2rem; align-items: start; }
   /* Stays in view and scrolls on its own, below the sticky tabs. */
