@@ -186,25 +186,23 @@ main > .resume-section:first-child { margin-top: 0; }
   .metric-card .face { animation: none; }
 }
 
-/* Stays put while the page scrolls: a corner pill on phones, clear of the table's middle,
-   and a tab on the right edge on wider screens. */
+.score-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
+.score-bar p { margin: 0 auto 0 0; }
+
 .panel-tab {
-  position: fixed;
-  right: 0.75rem;
-  bottom: 0.75rem;
-  z-index: 20;
   border: 0;
   border-radius: 6px;
-  padding: 0.5rem 0.9rem;
+  padding: 0.3rem 0.8rem;
   color: #fff;
   font-weight: 600;
   background: #0369a1;
 }
 @media (min-width: 768px) {
   .panel-tab {
+    position: fixed;
     right: 0;
-    bottom: auto;
     top: 50%;
+    z-index: 20;
     transform: translateY(-50%);
     border-radius: 6px 0 0 6px;
     padding: 0.9rem 0.45rem;
@@ -230,4 +228,24 @@ main > .resume-section:first-child { margin-top: 0; }
   .print-resume h3 { font-size: 11pt; margin: 8pt 0 0; break-after: avoid; }
   .print-resume p { margin-bottom: 2pt; }
   @page { margin: 14mm; }
+}
+
+.phone-note { padding: 0.75rem 0; }
+
+/* Phones and tablets: score and table first, settings below, all sized to fit one screen. */
+@media (max-width: 991px) {
+  #air-hockey { display: flex; flex-direction: column; }
+  #air-hockey .demo-intro { order: 1; margin-top: 1.5rem; }
+  .game {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    /* The table is 2:3, so limit its width by the height left under the tabs and score. */
+    max-width: max(170px, min(400px, calc((100vh - 9rem) * 0.66)));
+    max-width: max(170px, min(400px, calc((100dvh - 9rem) * 0.66)));
+    min-width: 0;
+  }
+  .game-controls { order: 1; margin-top: 1rem; }
+  .win-chance { order: 2; }
+  .table-wrap { scroll-margin-top: 4rem; }
 }
