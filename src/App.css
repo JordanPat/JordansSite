@@ -192,7 +192,18 @@ main > .resume-section:first-child { margin-top: 0; }
 .method { margin-bottom: 1rem; }
 .share-choice { display: block; margin-top: 0.75rem; font-size: 0.9rem; }
 
-.analytics-panel.offcanvas { --bs-offcanvas-width: min(28rem, 100%); background: var(--page); }
+.analytics-panel { --bs-offcanvas-width: min(28rem, 100%); --bs-offcanvas-bg: var(--page); }
+@media (min-width: 992px) {
+  .game-layout { display: grid; grid-template-columns: minmax(0, 1fr) 24rem; gap: 2rem; align-items: start; }
+  /* Stays in view and scrolls on its own, below the sticky tabs. */
+  .analytics-panel {
+    position: sticky;
+    top: 4.5rem;
+    max-height: calc(100vh - 5.5rem);
+    overflow-y: auto;
+  }
+  .analytics-panel .offcanvas-body { flex-direction: column; padding-right: 0.25rem; }
+}
 .analytics-panel h3 { font-size: 1.25rem; font-weight: 800; margin: 0; }
 .scope { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
 

@@ -111,6 +111,7 @@ const All: React.FC<{ mine: Match[]; everyone: Match[] }> = ({ mine, everyone })
 
 interface Props {
   show: boolean;
+  wide: boolean;
   onHide: () => void;
   matches: Match[];
   score: { player: number; cpu: number };
@@ -119,7 +120,7 @@ interface Props {
   onReset: () => void;
 }
 
-const AnalyticsPanel: React.FC<Props> = ({ show, onHide, matches, score, shared, config, onReset }) => {
+const AnalyticsPanel: React.FC<Props> = ({ show, wide, onHide, matches, score, shared, config, onReset }) => {
   const [scope, setScope] = useState<'you' | 'everyone'>('you');
   // Kept here, not in the drawer, so closing it doesn't throw away what was loaded.
   const [everyone, setEveryone] = useState<Match[] | null>(null);
@@ -144,13 +145,22 @@ const AnalyticsPanel: React.FC<Props> = ({ show, onHide, matches, score, shared,
   };
 
   return (
-    <Offcanvas show={show} onHide={onHide} placement="end" className="analytics-panel" aria-labelledby="analytics-title">
+    <Offcanvas
+      show={show}
+      onHide={onHide}
+      responsive="lg"
+      placement="end"
+      className="analytics-panel"
+      aria-labelledby="analytics-title"
+    >
       <Offcanvas.Header closeButton>
         <Offcanvas.Title as="h3" id="analytics-title">Match analytics</Offcanvas.Title>
       </Offcanvas.Header>
       <Offcanvas.Body className="insights">
+        {/* The drawer header is hidden when the pane sits beside the table. */}
+        {wide && <h3>Match analytics</h3>}
         <p className="muted">
-          The game is paused. Choose “Method” on a card to see the technique behind it.{' '}
+          {!wide && 'The game is paused. '}Choose “Method” on a card to see the technique behind it.{' '}
           {shared ? 'Your matches are saved here and shared anonymously.' : 'Your matches are saved only in this browser.'}
         </p>
         {config && (

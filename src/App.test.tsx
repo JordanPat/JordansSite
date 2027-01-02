@@ -47,16 +47,20 @@ test('old resume links open the Resume tab', () => {
   expect(open('pages/CV').getByTitle('Resume')).toBeInTheDocument();
 });
 
-test('the Game tab loads the table', async () => {
-  // The drawer asks about screen size, which jsdom can't answer.
+// jsdom has no screen size, so say which layout is wanted.
+const screenIsWide = (matches: boolean) =>
   vi.stubGlobal('matchMedia', (query: string) => ({
-    matches: false,
+    matches,
     media: query,
     addEventListener: () => {},
     removeEventListener: () => {},
     addListener: () => {},
     removeListener: () => {},
   }));
+
+test('the Game tab loads the table', async () => {
+  // A narrow screen, where the analytics are in a drawer.
+  screenIsWide(false);
   // jsdom has no canvas; the game skips drawing without a context.
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
   const { findByLabelText, findByRole, getByRole } = open('#game');
@@ -96,4 +100,13 @@ test('every project listed under a degree exists', () => {
   for (const { projects: listed } of education) {
     for (const title of listed) expect(titles).toContain(title);
   }
+});
+
+test('a wide screen shows the analytics beside the table, without opening anything', async () => {
+  screenIsWide(true);
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+  const { findByRole, queryByRole } = open('#game');
+  // The cards are there with no click, and not inside a dialog.
+  expect(await findByRole('button', { name: 'How Win chance is calculated' })).toBeInTheDocument();
+  expect(queryByRole('dialog')).not.toBeInTheDocument();
 });

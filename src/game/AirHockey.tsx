@@ -3,6 +3,7 @@ import {
   Difficulty, GOAL_W, HEIGHT, PADDLE_R, PUCK_R, State, WIDTH, newGame, predictX, step, winner,
 } from './physics';
 import AnalyticsPanel from './AnalyticsPanel';
+import { useWide } from './useWide';
 import WinChance from './WinChance';
 import { config, isSharing, setSharing, shareMatch } from './share';
 import { Input, Recorder, loadMatches, resetData } from './stats';
@@ -57,8 +58,15 @@ const AirHockey: React.FC = () => {
   const recorder = useRef(new Recorder());
   const [sharing, setShared] = useState(isSharing);
   const [panel, setPanel] = useState(false);
-  const paused = useRef(panel);
-  paused.current = panel;
+  const wide = useWide();
+  // Only the drawer pauses the game; the side-by-side pane is meant to be watched while playing.
+  const paused = useRef(false);
+  paused.current = panel && !wide;
+
+  // Widening the window replaces an open drawer with the pane.
+  useEffect(() => {
+    if (wide) setPanel(false);
+  }, [wide]);
   const input = useRef<Input>('mouse');
   const level = useRef(difficulty);
   level.current = difficulty;
@@ -142,8 +150,9 @@ const AirHockey: React.FC = () => {
   const result = winner({ ...game.current, score });
 
   return (
+    <div className="game-layout">
     <div className="game">
-      <p className="game-note">
+      <p className="game-note d-lg-none">
         Your matches are analyzed as you play.{' '}
         <button type="button" className="btn btn-link" onClick={() => setPanel(true)}>
           Open match analytics
@@ -199,11 +208,13 @@ const AirHockey: React.FC = () => {
           public database. Shared records stay there after you reset or opt out.
         </label>
       )}
-      <button type="button" className="panel-tab" aria-haspopup="dialog" onClick={() => setPanel(true)}>
+      </div>
+      <button type="button" className="panel-tab d-lg-none" aria-haspopup="dialog" onClick={() => setPanel(true)}>
         Analytics
       </button>
       <AnalyticsPanel
-        show={panel}
+        show={panel && !wide}
+        wide={wide}
         onHide={() => setPanel(false)}
         matches={matches}
         score={score}
