@@ -3,6 +3,7 @@ import { Container } from 'react-bootstrap';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './App.css';
 import CaseStudies from './components/CaseStudies';
+import InjectionDemo from './components/InjectionDemo';
 import FullResume from './components/FullResume';
 import PrintResume from './components/PrintResume';
 import Projects from './components/Projects';
@@ -112,6 +113,7 @@ const App: React.FC = () => {
                   </article>
                 ))}
               </Section>
+              <InjectionDemo />
             </div>
           </div>
         )}

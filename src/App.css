@@ -210,6 +210,9 @@ main > .resume-section:first-child { margin-top: 0; }
   }
 }
 
+.injection-demo { margin-top: 3rem; padding: 1rem 0 0; border-top: 1px solid var(--bs-border-color); font-size: 0.9rem; max-width: 42rem; }
+.injection-demo h2 { font-size: 1rem; font-weight: 600; }
+.injection-demo blockquote { padding-left: 1rem; border-left: 2px solid var(--accent); font-family: monospace; }
 .case-study h4 { font-size: 0.95rem; font-weight: 600; margin-top: 1.25rem; }
 .case-study summary { color: var(--accent); }
 .links { display: flex; flex-wrap: wrap; gap: 1rem; padding: 0; margin: 0.75rem 0 0; list-style: none; font-weight: 600; }

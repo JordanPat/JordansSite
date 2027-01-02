@@ -1,6 +1,7 @@
 import React from 'react';
 import { fireEvent, render, within } from '@testing-library/react';
 import App from './App';
+import { DEMO_PROMPT } from './components/InjectionDemo';
 import indexHtml from '../index.html?raw';
 import { careerYears } from './data/career';
 import { education, projects } from './data/resume';
@@ -186,4 +187,10 @@ test('search and link-preview tags point at the live site', () => {
   expect(head.querySelector('meta[property="og:image"]')?.getAttribute('content')).toMatch(/preview\.png$/);
   const person = JSON.parse(head.querySelector('script[type="application/ld+json"]')!.textContent!);
   expect(person['@type']).toBe('Person');
+});
+
+test('the prompt injection example is visible, and the same with or without JavaScript', () => {
+  const { getByText } = render(<App />);
+  expect(getByText(DEMO_PROMPT)).toBeVisible();
+  expect(indexHtml).toContain(DEMO_PROMPT);
 });
