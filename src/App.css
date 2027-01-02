@@ -154,6 +154,22 @@ main > .resume-section:first-child { margin-top: 0; }
 .resume-frame { width: 100%; height: 80vh; border: 1px solid var(--bs-border-color); background: #fff; }
 
 .game { max-width: min(400px, 52vh); min-width: 260px; margin: 0 auto; }
+.level input { display: block; width: 12rem; }
+.level strong { text-transform: capitalize; }
+.level-ends { display: flex; justify-content: space-between; font-size: 0.75rem; }
+.level-note { flex-basis: 100%; }
+.table-wrap { position: relative; }
+.play-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  border-radius: 0.75rem;
+  color: #fff;
+  font-size: 1.6rem;
+  font-weight: 800;
+  background: rgba(2, 8, 23, 0.55);
+}
 .game-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-bottom: 0.5rem; }
 .game canvas {
   width: 100%;

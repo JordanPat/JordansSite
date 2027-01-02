@@ -1,5 +1,5 @@
-import { HEIGHT, WIDTH, newGame, step } from './physics';
-import { aggression, winProbability } from './analytics';
+import { HEIGHT, PROFILES, WIDTH, newGame, step } from './physics';
+import { adaptiveProfile, aggression, winProbability } from './analytics';
 import { Recorder, loadMatches, resetData, summarize, wilson } from './stats';
 
 const end = { difficulty: 'easy', input: 'mouse', completed: true, score: { player: 7, cpu: 3 } } as const;
@@ -34,8 +34,8 @@ test('aggression needs a few shots and averages its four signals', () => {
 test('win chance starts even and ends certain', () => {
   expect(winProbability(0, 0)).toBeCloseTo(0.5);
   expect(winProbability(3, 1)).toBeGreaterThan(0.7);
-  expect(winProbability(7, 5)).toBe(1);
-  expect(winProbability(2, 7)).toBe(0);
+  expect(winProbability(5, 3)).toBe(1);
+  expect(winProbability(2, 5)).toBe(0);
 });
 
 test('the simulation reports a goal', () => {
@@ -74,4 +74,13 @@ test('the win rate interval is wide with little data', () => {
   const [low, high] = wilson(1, 1);
   expect(low).toBeCloseTo(0.21, 1);
   expect(high).toBe(1);
+});
+
+test('the adaptive opponent is medium until it has seen enough, then copies your style', () => {
+  expect(adaptiveProfile([])).toEqual(PROFILES.medium);
+  const recorder = new Recorder();
+  for (let i = 0; i < 5; i++) recorder.tick([hit], { ...paddle, y: HEIGHT / 2 + 30 }, false, 4);
+  recorder.save(end);
+  // Forward, lunging, and on the left, at half the top speed.
+  expect(adaptiveProfile(loadMatches())).toMatchObject({ speed: 300, home: { x: 120, y: 190 }, charge: 60 });
 });

@@ -20,7 +20,7 @@ service cloud.firestore {
         && count(d.matchNumber, 100000) && count(d.durationS, 86400)
         && count(d.hits, 5000) && count(d.reserves, 5000)
         && count(d.playerScore, 7) && count(d.cpuScore, 7)
-        && d.difficulty in ['easy', 'medium', 'hard']
+        && d.difficulty in ['gimme', 'easy', 'medium', 'hard', 'adaptive']
         && d.input in ['mouse', 'touch', 'keyboard']
         && d.prediction is bool && d.completed is bool
         && text(d.detail, 50000)

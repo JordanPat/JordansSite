@@ -115,8 +115,9 @@ const App: React.FC = () => {
           <Section id="air-hockey" title="Air Hockey">
             <p>
               A browser game inspired by my air hockey project. Its opponent follows simple rules to
-              predict the puck’s path and is not the trained agent. The first to 7 points wins, and a
-              puck held in one half for 7 seconds is served again.
+              predict the puck’s path and is not the trained agent; on adaptive, those rules are tuned
+              to how you play. The first to 5 points wins, and a puck held in one half for 7 seconds is
+              served again.
             </p>
             <Suspense fallback={<p>Loading…</p>}>
               <AirHockey />

@@ -1,5 +1,6 @@
 // Shares match records through Firestore's REST API, so the Firebase SDK isn't needed.
 // The project ID and web API key are public; firestore.rules is what protects the data.
+import { LEVELS } from './physics';
 import type { Match, Shot } from './stats';
 
 export interface Config {
@@ -61,7 +62,7 @@ export function fromFields(fields: Record<string, Value>): Match | null {
     for (const key of INTEGERS) record[key] = Number(fields[key].integerValue);
     for (const key of BOOLEANS) record[key] = fields[key].booleanValue === true;
     const match = record as unknown as Match;
-    if (match.v !== 2 || !['easy', 'medium', 'hard'].includes(match.difficulty)) return null;
+    if (match.v !== 2 || !LEVELS.includes(match.difficulty)) return null;
     if (!finite(...INTEGERS.map((key) => match[key]))) return null;
 
     const { goals, zones, shots } = JSON.parse(fields.detail.stringValue ?? '');

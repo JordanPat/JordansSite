@@ -1,5 +1,5 @@
 // Match records and the figures derived from them. See docs/game-analytics.md.
-import { Difficulty, GameEvent, GOAL_W, HEIGHT, WIDTH, Body } from './physics';
+import { Difficulty, GameEvent, GOAL_W, HEIGHT, LEVELS, WIDTH, Body } from './physics';
 
 export type Input = 'mouse' | 'touch' | 'keyboard';
 
@@ -205,7 +205,7 @@ export function wilson(wins: number, n: number): [number, number] {
 
 export function summarize(matches: Match[]) {
   const completed = matches.filter((m) => m.completed);
-  const byDifficulty = (['easy', 'medium', 'hard'] as Difficulty[]).map((difficulty) => {
+  const byDifficulty = LEVELS.map((difficulty) => {
     const played = completed.filter((m) => m.difficulty === difficulty);
     const wins = played.filter((m) => m.playerScore > m.cpuScore).length;
     return { difficulty, n: played.length, wins, interval: wilson(wins, played.length) };

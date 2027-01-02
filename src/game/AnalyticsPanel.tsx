@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Offcanvas } from 'react-bootstrap';
-import { Aggression, aggression, winProbability } from './analytics';
+import { Aggression, adaptiveProfile, aggression, playStyle, winProbability } from './analytics';
 import { Conceded, WinRates, percent, shade } from './charts';
 import { compare, MIN_PLAYERS } from './compare';
 import MetricCard from './MetricCard';
@@ -29,6 +29,21 @@ const Style: React.FC<{ value: Aggression }> = ({ value }) => (
   </>
 );
 
+const Opponent: React.FC<{ matches: Match[] }> = ({ matches }) => {
+  const { speed, engage, home, charge } = adaptiveProfile(matches);
+  return (
+    <>
+      <p>Your mirror would play like this:</p>
+      <ul>
+        <li>Paddle speed {speed} (medium is 280)</li>
+        <li>Chases pucks slower than {engage} (medium is 320)</li>
+        <li>Waits {home.y} from its goal (medium is 75)</li>
+        <li>Drives {charge} through the puck (medium is 0)</li>
+      </ul>
+    </>
+  );
+};
+
 const Yours: React.FC<{ matches: Match[]; onReset: () => void }> = ({ matches, onReset }) => {
   const { completed, abandoned, byDifficulty, margins, conceded, zoneShare } = summarize(matches);
   const style = aggression(matches);
@@ -42,6 +57,13 @@ const Yours: React.FC<{ matches: Match[]; onReset: () => void }> = ({ matches, o
       </MetricCard>
       <MetricCard title="Aggression score" method={methods.aggression}>
         {style ? <Style value={style} /> : <p>Hit the puck a few more times to get a score.</p>}
+      </MetricCard>
+      <MetricCard title="Adaptive opponent" method={methods.adaptive}>
+        {playStyle(matches) ? (
+          <Opponent matches={matches} />
+        ) : (
+          <p>Hit the puck a few more times and the adaptive level will copy your style.</p>
+        )}
       </MetricCard>
       <MetricCard title="Score margin" method={methods.margins}>
         {margins.length ? (

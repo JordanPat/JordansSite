@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { winProbability } from './analytics';
+import { WIN_SCORE } from './physics';
 
 const W = 400;
 const H = 90;
 const PAD = 8;
-// A match has at most 13 points, so the x axis is fixed and the line grows rightwards.
-const x = (point: number) => PAD + (point / 13) * (W - 2 * PAD);
+// A match has a limited number of points, so the x axis is fixed and the line grows rightwards.
+const x = (point: number) => PAD + (point / (2 * WIN_SCORE - 1)) * (W - 2 * PAD);
 const y = (chance: number) => PAD + (1 - chance) * (H - 2 * PAD);
 
 type Score = { player: number; cpu: number };

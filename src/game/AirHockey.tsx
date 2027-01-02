@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  Difficulty, GOAL_W, HEIGHT, PADDLE_R, PUCK_R, State, WIDTH, newGame, predictX, step, winner,
+  Difficulty, GOAL_W, HEIGHT, LEVELS, PADDLE_R, PUCK_R, State, WIDTH, newGame, predictX, step, winner,
 } from './physics';
+import { adaptiveProfile, playStyle } from './analytics';
 import AnalyticsPanel from './AnalyticsPanel';
 import { useWide } from './useWide';
 import WinChance from './WinChance';
@@ -70,6 +71,12 @@ const AirHockey: React.FC = () => {
   const input = useRef<Input>('mouse');
   const level = useRef(difficulty);
   level.current = difficulty;
+  // Nothing moves until the player asks it to.
+  const [started, setStarted] = useState(false);
+  const running = useRef(false);
+  running.current = started;
+  // Rebuilt at the start of each match, so the opponent doesn't change mid-match.
+  const adaptive = useRef(adaptiveProfile(matches));
 
   // Reads only refs, so it is safe to call from listeners set up once.
   const saveMatch = () => {
@@ -89,6 +96,15 @@ const AirHockey: React.FC = () => {
     saveMatch();
     recorder.current = new Recorder();
     game.current = newGame();
+    setStarted(false);
+  };
+
+  const start = () => {
+    if (winner(game.current)) restart();
+    adaptive.current = adaptiveProfile(loadMatches());
+    target.current = { x: WIDTH / 2, y: HEIGHT - 75 };
+    setStarted(true);
+    canvas.current?.focus({ preventScroll: true });
   };
 
   // Leaving the tab or closing the page ends the match in progress.
@@ -111,9 +127,10 @@ const AirHockey: React.FC = () => {
       pending += Math.min((now - last) / 1000, 0.05);
       last = now;
       // Time spent reading the panel is dropped, not caught up afterwards.
-      if (paused.current) pending = 0;
+      if (paused.current || !running.current) pending = 0;
       for (; pending >= DT; pending -= DT) {
-        const events = step(game.current, target.current, difficulty, DT);
+        const opponent = difficulty === 'adaptive' ? adaptive.current : difficulty;
+        const events = step(game.current, target.current, opponent, DT);
         recorder.current.tick(events, game.current.player, showPrediction, DT);
         if (winner(game.current)) saveMatch();
       }
@@ -159,18 +176,33 @@ const AirHockey: React.FC = () => {
         </button>
       </p>
       <div className="game-controls">
-        <label>
-          Difficulty{' '}
-          <select value={difficulty} onChange={(e) => {
+        <label className="level">
+          Difficulty: <strong>{difficulty}</strong>
+          <input
+            type="range"
+            min={0}
+            max={LEVELS.length - 1}
+            value={LEVELS.indexOf(difficulty)}
+            aria-label="Difficulty"
+            aria-valuetext={difficulty}
+            onChange={(e) => {
               // A match is played at one difficulty, so changing it starts a new one.
               restart();
-              setDifficulty(e.target.value as Difficulty);
-            }}>
-            <option value="easy">Easy</option>
-            <option value="medium">Medium</option>
-            <option value="hard">Hard</option>
-          </select>
+              setDifficulty(LEVELS[Number(e.target.value)]);
+            }}
+          />
+          <span className="level-ends muted">
+            <span>gimme</span>
+            <span>adaptive</span>
+          </span>
         </label>
+        {difficulty === 'adaptive' && (
+          <p className="muted level-note">
+            {playStyle(matches)
+              ? 'The computer is tuned to how you have played.'
+              : 'Not enough of your hits yet, so this plays like medium. Play a match first.'}
+          </p>
+        )}
         <label>
           <input type="checkbox" checked={showPrediction} onChange={(e) => setShowPrediction(e.target.checked)} />{' '}
           Show the computer’s prediction
@@ -183,16 +215,23 @@ const AirHockey: React.FC = () => {
         You {score.player} : {score.cpu} Computer
         {result && (result === 'player' ? ' — you win!' : ' — the computer wins.')}
       </p>
-      <canvas
-        ref={canvas}
-        width={WIDTH}
-        height={HEIGHT}
-        tabIndex={0}
-        aria-label="Air hockey table. Drag or use the arrow keys to move the blue paddle."
-        onPointerMove={aim}
-        onPointerDown={aim}
-        onKeyDown={nudge}
-      />
+      <div className="table-wrap">
+        <canvas
+          ref={canvas}
+          width={WIDTH}
+          height={HEIGHT}
+          tabIndex={0}
+          aria-label="Air hockey table. Drag or use the arrow keys to move the blue paddle."
+          onPointerMove={aim}
+          onPointerDown={aim}
+          onKeyDown={nudge}
+        />
+        {(!started || result) && (
+          <button type="button" className="play-overlay" onClick={start}>
+            {result ? 'Play again' : 'Click to play'}
+          </button>
+        )}
+      </div>
       <WinChance score={score} />
       {config && (
         <label className="share-choice">

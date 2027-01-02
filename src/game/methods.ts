@@ -9,7 +9,7 @@ export interface Method {
 export const methods = {
   winChance: {
     technique: 'Markov chain with a Bayesian prior',
-    how: 'The chance of winning a point is (won + 2) / (played + 4), the average of a Beta(2, 2) prior updated by the score. Dynamic programming then sums every path to 7.',
+    how: 'The chance of winning a point is (won + 2) / (played + 4), the average of a Beta(2, 2) prior updated by the score. Dynamic programming then sums every path to 5.',
     limits: 'Treats points as independent and ignores difficulty and play style.',
     source: 'src/game/analytics.ts',
   },
@@ -48,6 +48,12 @@ export const methods = {
     how: 'Matches are grouped by player so that each person counts once, however much they play. A rank appears only with at least 5 other players.',
     limits: 'Uses the 200 most recent matches, and a browser is only a stand-in for a person.',
     source: 'src/game/compare.ts',
+  },
+  adaptive: {
+    technique: 'Behaviour profiling mapped to opponent parameters',
+    how: 'Your shot speed, attack rate, forward play, side preference and lunging set the computer’s speed, eagerness, waiting position and how hard it drives through the puck.',
+    limits: 'Imitates your tendencies with a hand-written mapping. It is not a model trained on your moves.',
+    source: 'src/game/analytics.ts',
   },
   pipeline: {
     technique: 'Event instrumentation and data validation',

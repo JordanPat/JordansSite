@@ -24,10 +24,10 @@ not a person: another device, cleared data or a private window looks like a new 
 | `matchNumber` | 1, 2, 3… per player |
 | `startedAt` | ISO time of the first hit |
 | `durationS` | Seconds of play, excluding time in a background tab |
-| `difficulty` | `easy`, `medium`, `hard` |
+| `difficulty` | `gimme`, `easy`, `medium`, `hard`, `adaptive` |
 | `input` | `mouse`, `touch`, `keyboard` (last one used) |
 | `prediction` | Overlay was on at any point |
-| `completed` | Someone reached 7 |
+| `completed` | Someone reached 5 |
 | `playerScore`, `cpuScore` | Final or abandoned score |
 | `hits`, `reserves` | Player strikes; shot-clock re-serves |
 | `shots` | Per strike: position, velocity, forward motion, seconds, outcome (`goal`, `returned`, `conceded`, `rehit`, `none`). Contacts within 0.25 s are one shot |
@@ -50,7 +50,10 @@ the tab ends it with `completed: false`.
   To validate: compare with results within one difficulty; the link is only a
   correlation, since the score can change how someone plays.
 - **Win chance:** points are independent with probability p = (won + 2) / (played + 4);
-  the chance of reaching 7 first follows. Ignores difficulty and play style.
+  the chance of reaching 5 first follows. Ignores difficulty and play style.
+- **Adaptive opponent:** your shot speed sets its paddle speed (170–430), attack
+  rate how eagerly it chases (220–520), front-third time where it waits, left/right
+  time its side, and lunging how far it drives through the puck. Medium until 5 shots.
 - **Expected goals (planned):** probability a shot scores, fitted from `shots`
   once there is enough data. Own goals and shots hit backwards stay in the record.
 
