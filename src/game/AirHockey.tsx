@@ -233,20 +233,6 @@ const AirHockey: React.FC = () => {
         )}
       </div>
       <WinChance score={score} />
-      {config && (
-        <label className="share-choice">
-          <input
-            type="checkbox"
-            checked={sharing}
-            onChange={(e) => {
-              setSharing(e.target.checked);
-              setShared(isSharing());
-            }}
-          />{' '}
-          Share my matches anonymously. This sends scores and how you played, with a random ID, to a
-          public database. Shared records stay there after you reset or opt out.
-        </label>
-      )}
       </div>
       <button type="button" className="panel-tab d-lg-none" aria-haspopup="dialog" onClick={() => setPanel(true)}>
         Analytics
@@ -257,7 +243,11 @@ const AirHockey: React.FC = () => {
         onHide={() => setPanel(false)}
         matches={matches}
         score={score}
-        shared={config !== null && sharing}
+        sharing={sharing}
+        onShare={(on) => {
+          setSharing(on);
+          setShared(isSharing());
+        }}
         config={config}
         onReset={() => {
           resetData();

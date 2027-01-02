@@ -137,12 +137,13 @@ interface Props {
   onHide: () => void;
   matches: Match[];
   score: { player: number; cpu: number };
-  shared: boolean;
+  sharing: boolean;
+  onShare: (on: boolean) => void;
   config: Config | null;
   onReset: () => void;
 }
 
-const AnalyticsPanel: React.FC<Props> = ({ show, wide, onHide, matches, score, shared, config, onReset }) => {
+const AnalyticsPanel: React.FC<Props> = ({ show, wide, onHide, matches, score, sharing, onShare, config, onReset }) => {
   const [scope, setScope] = useState<'you' | 'everyone'>('you');
   // Kept here, not in the drawer, so closing it doesn't throw away what was loaded.
   const [everyone, setEveryone] = useState<Match[] | null>(null);
@@ -181,10 +182,6 @@ const AnalyticsPanel: React.FC<Props> = ({ show, wide, onHide, matches, score, s
       <Offcanvas.Body className="insights">
         {/* The drawer header is hidden when the pane sits beside the table. */}
         {wide && <h3>Match analytics</h3>}
-        <p className="muted">
-          {!wide && 'The game is paused. '}Choose “Method” on a card to see the technique behind it.{' '}
-          {shared ? 'Your matches are saved here and shared anonymously.' : 'Your matches are saved only in this browser.'}
-        </p>
         {config && (
           <div className="scope">
             <button type="button" className="chip" aria-pressed={scope === 'you'} onClick={() => setScope('you')}>
@@ -217,6 +214,19 @@ const AnalyticsPanel: React.FC<Props> = ({ show, wide, onHide, matches, score, s
         <MetricCard title="How the data is collected" method={methods.pipeline}>
           <p>Every match and shot is recorded as you play.</p>
         </MetricCard>
+        {config && (
+          <div className="share-choice">
+            <label>
+              <input type="checkbox" checked={sharing} onChange={(e) => onShare(e.target.checked)} /> Share my
+              matches anonymously
+            </label>
+            <details>
+              <summary>What’s shared</summary>
+              Scores and how you played, with a random ID, go to a public database. Records already
+              shared stay there after you reset or opt out.
+            </details>
+          </div>
+        )}
       </Offcanvas.Body>
     </Offcanvas>
   );
