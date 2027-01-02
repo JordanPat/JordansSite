@@ -1,9 +1,9 @@
 import React from 'react';
 import { Card, Carousel, Col, Row } from 'react-bootstrap';
 import { projects } from '../data/resume';
-import { highlightClass } from './highlight';
+import { highlightClass, matchLabel } from './highlight';
 
-const Projects: React.FC<{ selected: string | null }> = ({ selected }) => (
+const Projects: React.FC<{ selected: string[] }> = ({ selected }) => (
   <Row xs={1} md={2} className="g-3">
     {projects.map((project) => (
       <Col key={project.title}>
@@ -24,6 +24,9 @@ const Projects: React.FC<{ selected: string | null }> = ({ selected }) => (
           )}
           <Card.Body>
             <h3>{project.title}</h3>
+            {matchLabel(project.tags, selected) && (
+              <p className="match-label">{matchLabel(project.tags, selected)}</p>
+            )}
             <p>{project.description}</p>
             <p className="tags">{project.tags.join(' · ')}</p>
             {project.details && (

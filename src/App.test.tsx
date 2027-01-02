@@ -141,3 +141,17 @@ test('publishes no uncleared figures or internal terms', () => {
   const { container } = open('#resume');
   expect(container.textContent).not.toMatch(/\$\d|\d+%|\bIC\b|150-person/);
 });
+
+test('several skills highlight anything using at least one of them', () => {
+  const { getByRole, getByText } = render(<App />);
+  fireEvent.click(getByRole('button', { name: 'Kafka' }));
+  fireEvent.click(getByRole('button', { name: 'Airflow' }));
+  expect(getByRole('button', { name: /Full Stack/ }).closest('li')).toHaveClass('is-match');
+  expect(getByRole('button', { name: /Astrion/ }).closest('li')).toHaveClass('is-match');
+  expect(getByRole('button', { name: /Dynetics/ }).closest('li')).toHaveClass('is-dimmed');
+  expect(getByText(/Kafka, Airflow:/)).toBeInTheDocument();
+  // Picking a skill again removes only that one.
+  fireEvent.click(getByRole('button', { name: 'Kafka' }));
+  expect(getByRole('button', { name: /Full Stack/ }).closest('li')).toHaveClass('is-dimmed');
+  expect(getByRole('button', { name: /Astrion/ }).closest('li')).toHaveClass('is-match');
+});

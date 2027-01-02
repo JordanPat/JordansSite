@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { experience, Role } from '../data/resume';
-import { highlightClass } from './highlight';
+import { highlightClass, matching, matchLabel } from './highlight';
 
-const Entry: React.FC<{ role: Role; selected: string | null; startOpen: boolean }> = ({
+const Entry: React.FC<{ role: Role; selected: string[]; startOpen: boolean }> = ({
   role,
   selected,
   startOpen,
@@ -11,7 +11,7 @@ const Entry: React.FC<{ role: Role; selected: string | null; startOpen: boolean 
 
   // Picking a skill opens the roles that used it.
   useEffect(() => {
-    if (selected && role.tags.includes(selected)) setOpen(true);
+    if (matching(role.tags, selected).length) setOpen(true);
   }, [selected, role.tags]);
 
   return (
@@ -29,6 +29,7 @@ const Entry: React.FC<{ role: Role; selected: string | null; startOpen: boolean 
         </button>
       </h3>
       <p className="muted">{role.dates}</p>
+      {matchLabel(role.tags, selected) && <p className="match-label">{matchLabel(role.tags, selected)}</p>}
       {open && (
         <ul>
           {role.bullets.map((bullet) => (
@@ -41,7 +42,7 @@ const Entry: React.FC<{ role: Role; selected: string | null; startOpen: boolean 
   );
 };
 
-const Timeline: React.FC<{ selected: string | null }> = ({ selected }) => (
+const Timeline: React.FC<{ selected: string[] }> = ({ selected }) => (
   <ol className="timeline">
     {experience.map((role, index) => (
       <Entry

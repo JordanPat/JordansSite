@@ -20,7 +20,7 @@ const AirHockey = lazy(() => import('./game/AirHockey'));
 
 const App: React.FC = () => {
   const tab = useTab();
-  const [skill, setSkill] = useState<string | null>(null);
+  const [picked, setPicked] = useState<string[]>([]);
 
   return (
     <div className={`page-${tab}`}>
@@ -73,16 +73,16 @@ const App: React.FC = () => {
                 ))}
               </ul>
               <Section id="skills" title="Skills">
-                <SkillFilter selected={skill} onSelect={setSkill} />
+                <SkillFilter selected={picked} onSelect={setPicked} />
               </Section>
               <Section id="experience" title="Experience">
-                <Timeline selected={skill} />
+                <Timeline selected={picked} />
               </Section>
               <Section id="case-studies" title="Case studies">
                 <CaseStudies />
               </Section>
               <Section id="projects" title="Projects">
-                <Projects selected={skill} />
+                <Projects selected={picked} />
               </Section>
               <Section id="speaking" title="Speaking">
                 {speaking.map(({ title, detail, points, link }) => (
