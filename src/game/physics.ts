@@ -4,14 +4,39 @@ export const HEIGHT = 600;
 export const PUCK_R = 15;
 export const PADDLE_R = 28;
 export const GOAL_W = 150;
-export const WIN_SCORE = 7;
-const MAX_PUCK_SPEED = 850;
+export const WIN_SCORE = 5;
+export const MAX_PUCK_SPEED = 850;
 const CPU_LINE = 75;
 // Seconds the puck may stay in one half before it is served again.
 const SHOT_CLOCK = 7;
 
-export type Difficulty = 'easy' | 'medium' | 'hard';
-const CPU_SPEED: Record<Difficulty, number> = { easy: 170, medium: 280, hard: 430 };
+export const LEVELS = ['gimme', 'easy', 'medium', 'hard', 'adaptive'] as const;
+export type Difficulty = (typeof LEVELS)[number];
+
+/** What makes one computer opponent play differently from another. */
+export interface CpuProfile {
+  /** Paddle speed, pixels a second. */
+  speed: number;
+  /** Where it waits. */
+  home: { x: number; y: number };
+  /** It goes after a puck in its half moving slower than this. */
+  engage: number;
+  /** How far off it lines up when defending. */
+  aimError: number;
+  /** How far through the puck it drives when striking. */
+  charge: number;
+  /** Share of the puck's speed kept after it strikes; below 1 softens its shots. */
+  power: number;
+}
+
+const standard = { home: { x: WIDTH / 2, y: CPU_LINE }, engage: 320, aimError: 0, charge: 0, power: 1 };
+export const PROFILES: Record<Exclude<Difficulty, 'adaptive'>, CpuProfile> = {
+  // Soft shots, and defends to one side of where the puck is going. Tuned in levels.test.ts.
+  gimme: { ...standard, speed: 110, aimError: 80, power: 0.45 },
+  easy: { ...standard, speed: 170 },
+  medium: { ...standard, speed: 280 },
+  hard: { ...standard, speed: 430 },
+};
 
 export interface Body {
   x: number;
@@ -28,6 +53,13 @@ export interface State {
   /** Seconds the puck has been in its current half. */
   held: number;
 }
+
+export type GameEvent =
+  /** A player strike: where it was and how the puck left. `lunge` means the paddle was moving forward. */
+  | { type: 'hit'; x: number; y: number; vx: number; vy: number; lunge: boolean }
+  | { type: 'goal'; scorer: 'player' | 'cpu'; x: number }
+  | { type: 'cpuHit' }
+  | { type: 'reserve' };
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
@@ -75,8 +107,8 @@ function movePaddle(paddle: Body, x: number, y: number, top: boolean, maxSpeed: 
   paddle.vy = dy / dt;
 }
 
-function cpuTarget({ puck, cpu }: State): [number, number] {
-  const inReach = puck.y < HEIGHT / 2 && Math.hypot(puck.vx, puck.vy) < 320;
+function cpuTarget({ puck, cpu }: State, profile: CpuProfile): [number, number] {
+  const inReach = puck.y < HEIGHT / 2 && Math.hypot(puck.vx, puck.vy) < profile.engage;
   if (inReach) {
     // No room to get behind a puck on the back wall, so go straight at it.
     if (puck.y < PUCK_R + PADDLE_R) return [puck.x, puck.y];
@@ -85,10 +117,11 @@ function cpuTarget({ puck, cpu }: State): [number, number] {
       const side = puck.x < WIDTH / 2 ? 1 : -1;
       return [puck.x + side * (PADDLE_R + PUCK_R + 6), puck.y - PADDLE_R - PUCK_R];
     }
-    return [puck.x, puck.y + PUCK_R];
+    return [puck.x, puck.y + PUCK_R + profile.charge];
   }
-  const intercept = puck.vy < 0 ? predictX(puck, CPU_LINE) : null;
-  return [intercept ?? WIDTH / 2, CPU_LINE];
+  const { home, aimError } = profile;
+  const intercept = puck.vy < 0 ? predictX(puck, home.y) : null;
+  return intercept === null ? [home.x, home.y] : [intercept + aimError, home.y];
 }
 
 function collide(puck: Body, paddle: Body) {
@@ -96,7 +129,7 @@ function collide(puck: Body, paddle: Body) {
   const dy = puck.y - paddle.y;
   const distance = Math.hypot(dx, dy);
   const reach = PUCK_R + PADDLE_R;
-  if (distance >= reach) return;
+  if (distance >= reach) return false;
   const nx = distance === 0 ? 0 : dx / distance;
   const ny = distance === 0 ? 1 : dy / distance;
   puck.x = paddle.x + nx * reach;
@@ -106,6 +139,7 @@ function collide(puck: Body, paddle: Body) {
     puck.vx -= 1.9 * closing * nx;
     puck.vy -= 1.9 * closing * ny;
   }
+  return closing < 0;
 }
 
 function bounceOffWalls(puck: Body) {
@@ -131,14 +165,21 @@ function separate(paddle: Body, puck: Body) {
   paddle.y = puck.y + (dy / distance) * reach;
 }
 
-/** Advance the game by dt seconds. Mutates state. */
-export function step(state: State, target: { x: number; y: number }, difficulty: Difficulty, dt: number) {
-  if (winner(state)) return;
+/** Advance the game by dt seconds. Mutates state and reports what happened. */
+export function step(
+  state: State,
+  target: { x: number; y: number },
+  opponent: keyof typeof PROFILES | CpuProfile,
+  dt: number,
+) {
+  const profile = typeof opponent === 'string' ? PROFILES[opponent] : opponent;
+  const events: GameEvent[] = [];
+  if (winner(state)) return events;
   const { puck, player, cpu, score } = state;
 
   movePaddle(player, target.x, target.y, false, 1400, dt);
-  const [cx, cy] = cpuTarget(state);
-  movePaddle(cpu, cx, cy, true, CPU_SPEED[difficulty], dt);
+  const [cx, cy] = cpuTarget(state, profile);
+  movePaddle(cpu, cx, cy, true, profile.speed, dt);
 
   const drag = Math.pow(0.8, dt);
   puck.vx *= drag;
@@ -147,12 +188,20 @@ export function step(state: State, target: { x: number; y: number }, difficulty:
   puck.x += puck.vx * dt;
   puck.y += puck.vy * dt;
 
-  collide(puck, player);
-  collide(puck, cpu);
+  const struck = collide(puck, player);
+  if (collide(puck, cpu)) {
+    puck.vx *= profile.power;
+    puck.vy *= profile.power;
+    events.push({ type: 'cpuHit' });
+  }
   const speed = Math.hypot(puck.vx, puck.vy);
   if (speed > MAX_PUCK_SPEED) {
     puck.vx *= MAX_PUCK_SPEED / speed;
     puck.vy *= MAX_PUCK_SPEED / speed;
+  }
+  if (struck) {
+    const { x, y, vx, vy } = puck;
+    events.push({ type: 'hit', x, y, vx, vy, lunge: player.vy < -100 });
   }
   bounceOffWalls(puck);
   separate(player, puck);
@@ -160,9 +209,11 @@ export function step(state: State, target: { x: number; y: number }, difficulty:
 
   if (puck.y < -PUCK_R) {
     score.player += 1;
+    events.push({ type: 'goal', scorer: 'player', x: puck.x });
     state.puck = serve(false);
   } else if (puck.y > HEIGHT + PUCK_R) {
     score.cpu += 1;
+    events.push({ type: 'goal', scorer: 'cpu', x: puck.x });
     state.puck = serve(true);
   }
 
@@ -171,5 +222,7 @@ export function step(state: State, target: { x: number; y: number }, difficulty:
   if (state.held > SHOT_CLOCK) {
     state.puck = serve(onPlayerSide);
     state.held = 0;
+    events.push({ type: 'reserve' });
   }
+  return events;
 }

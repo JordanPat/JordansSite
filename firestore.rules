@@ -1,0 +1,39 @@
+// Anyone may add a match and read recent ones. Nobody may change or delete one from a browser.
+// These rules check shape and size; they cannot tell a real match from an invented one.
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /matches/{id} {
+      allow get: if true;
+      allow list: if request.query.limit <= 200;
+      allow create: if valid(request.resource.data);
+    }
+
+    function valid(d) {
+      let fields = ['v', 'playerId', 'sessionId', 'matchNumber', 'startedAt', 'durationS',
+        'difficulty', 'input', 'prediction', 'completed', 'playerScore', 'cpuScore', 'hits',
+        'reserves', 'detail', 'createdAt'];
+      return d.keys().hasOnly(fields) && d.keys().hasAll(fields)
+        && d.v == 2
+        && text(d.playerId, 64) && text(d.sessionId, 64) && text(d.startedAt, 30)
+        && count(d.matchNumber, 100000) && count(d.durationS, 86400)
+        && count(d.hits, 5000) && count(d.reserves, 5000)
+        && count(d.playerScore, 7) && count(d.cpuScore, 7)
+        && d.difficulty in ['gimme', 'easy', 'medium', 'hard', 'adaptive']
+        && d.input in ['mouse', 'touch', 'keyboard']
+        && d.prediction is bool && d.completed is bool
+        && text(d.detail, 50000)
+        // Set by the server, so nobody can date a record to stay at the top of the list.
+        && d.createdAt == request.time;
+    }
+
+    function text(value, max) {
+      return value is string && value.size() <= max;
+    }
+
+    function count(value, max) {
+      return value is int && value >= 0 && value <= max;
+    }
+  }
+}

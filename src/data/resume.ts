@@ -9,7 +9,7 @@ export const profile = {
   github: 'https://github.com/JordanPat',
   linkedin: 'https://www.linkedin.com/in/jordan-barrilleaux-engineer',
   summary:
-    'AI/ML engineer with 11 years of experience in software, data and machine learning engineering. Lead engineer on an agentic AI platform, now in alpha, built for a governed environment in which people review agent output. Point of contact for agentic AI and manager of three engineers. M.S. in Computer Science with a Data Science concentration.',
+    'AI/ML engineer with 11 years of experience in software, data and machine learning engineering. Lead engineer on an agentic AI platform, now in alpha, built for a governed environment in which people review agent output. Point of contact for agentic AI and manager of three engineers.',
 };
 
 export const skills = [
@@ -98,14 +98,56 @@ export const experience: Role[] = [
   },
 ];
 
-export const speaking = {
-  title: 'Trust Lives in the Harness: Enabling Agentic AI in Regulated Environments',
-  detail: 'Co-presenter, AI Huntsville 2027 AI Symposium (upcoming, January 2027)',
-};
+export interface Talk {
+  title: string;
+  detail: string;
+  points?: string[];
+  link?: { label: string; url: string };
+}
 
+export const speaking: Talk[] = [
+  {
+    title: 'Trust Lives in the Harness: Enabling Agentic AI in Regulated Environments',
+    detail: 'Co-presenter, AI Huntsville 2027 AI Symposium (upcoming, January 2027)',
+    points: [
+      'Constraining what agents can do before relying on human judgment',
+      'Putting determinism in the workflow structure rather than the prompt',
+      'Making failures loud, attributable and reconstructable from run records',
+      'Verifying that controls are wired in, not merely present, through negative testing',
+      'A checklist for testing whether an agentic system’s controls are real',
+    ],
+  },
+  {
+    title: 'AI Code Assistant Best Practices',
+    detail: 'Presenter, knowledge share contract program',
+    points: [
+      'Model usage cost and model selection',
+      'Commit hooks and CI/CD gates that keep repositories clean',
+      'Prompting techniques from several sources, including Felix Rieseberg’s post on ambitious prompting',
+      'Claude Code context management with CLAUDE.md and session hooks',
+      'Multi-agent work with tmux and Git worktrees',
+    ],
+    link: {
+      label: 'Rieseberg: How to be more ambitious',
+      url: 'https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/',
+    },
+  },
+];
+
+export const school = 'University of Alabama in Huntsville';
+
+// `projects` holds titles from the list below; a test checks that they match.
 export const education = [
-  'M.S., Computer Science, Data Science Concentration, University of Alabama in Huntsville',
-  'B.S., Computer Engineering, University of Alabama in Huntsville',
+  {
+    degree: 'M.S., Computer Science, Data Science Concentration',
+    short: 'M.S. Computer Science (Data Science)',
+    projects: ['Cell Culture Image Classification'],
+  },
+  {
+    degree: 'B.S., Computer Engineering',
+    short: 'B.S. Computer Engineering',
+    projects: ['Reinforcement Learning Air Hockey Player', 'DSP Instrument Tuner', 'Pillow Fluffer 2000'],
+  },
 ];
 
 export interface Project {
@@ -159,5 +201,4 @@ export const resumeDoc =
 export const highlights = [
   { value: '11 years', label: 'of software, data and ML engineering' },
   { value: 'Agentic AI', label: 'lead engineer on a multi-agent platform' },
-  { value: 'M.S.', label: 'Computer Science, Data Science' },
 ];

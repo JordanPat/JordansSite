@@ -15,7 +15,7 @@ html { scroll-behavior: smooth; }
 
 body { background: var(--page); color: var(--bs-body-color); }
 
-.site { max-width: 60rem; }
+.site { max-width: 72rem; }
 main.site { padding-top: 2rem; padding-bottom: 4rem; }
 
 .hero {
@@ -26,7 +26,8 @@ main.site { padding-top: 2rem; padding-bottom: 4rem; }
     linear-gradient(120deg, #0b1630, #0c3b66 60%, #0f6b73);
 }
 .hero h1 { font-size: clamp(2rem, 6vw, 3.25rem); font-weight: 800; letter-spacing: -0.02em; }
-.hero .lead { color: #bae6fd; }
+.hero .lead { color: #bae6fd; margin-bottom: 0.25rem; }
+.hero .degrees { color: #e0f2fe; font-size: 0.9rem; }
 .hero a { color: #fff; }
 .hero .btn { color: #fff; border-color: rgba(255, 255, 255, 0.5); white-space: nowrap; }
 .hero .btn:hover { background: rgba(255, 255, 255, 0.15); }
@@ -69,7 +70,24 @@ main.site { padding-top: 2rem; padding-bottom: 4rem; }
 .highlights li { flex: 1 1 12rem; padding: 1.25rem; border-top: 3px solid var(--accent-2); }
 .highlights strong { display: block; font-size: 1.6rem; color: var(--accent); }
 
-.resume-section { margin-top: 3rem; }
+.resume-section { margin-top: 3rem; scroll-margin-top: 4.5rem; }
+
+/* A row of links on narrow screens, a sticky side menu on wide ones. */
+.toc { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-bottom: 1.5rem; }
+.toc button {
+  background: none;
+  border: 0;
+  border-radius: 0.5rem;
+  padding: 0.3rem 0.7rem;
+  color: var(--accent);
+  font-weight: 600;
+  text-align: left;
+}
+.toc button:hover { background: var(--bs-secondary-bg); }
+@media (min-width: 992px) {
+  .with-toc { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 2rem; }
+  .toc { flex-direction: column; flex-wrap: nowrap; position: sticky; top: 4.5rem; align-self: start; margin: 0; }
+}
 main > .resume-section:first-child { margin-top: 0; }
 .resume-section > h2 { font-weight: 800; margin-bottom: 1.25rem; }
 .resume-section > h2::after {
@@ -99,7 +117,7 @@ main > .resume-section:first-child { margin-top: 0; }
 .chip[aria-pressed='true'] { background: #0369a1; border-color: #0369a1; color: #fff; }
 
 .timeline { list-style: none; margin: 0; padding-left: 1.5rem; border-left: 2px solid var(--bs-border-color); }
-.timeline-entry { position: relative; margin-bottom: 1.25rem; padding: 1.25rem; }
+.timeline-entry { position: relative; margin-bottom: 1.25rem; padding: 1.25rem; cursor: pointer; }
 .timeline-entry::before {
   content: '';
   position: absolute;
@@ -136,11 +154,32 @@ main > .resume-section:first-child { margin-top: 0; }
 .resume-frame { width: 100%; height: 80vh; border: 1px solid var(--bs-border-color); background: #fff; }
 
 .game { max-width: min(400px, 52vh); min-width: 260px; margin: 0 auto; }
+.level input { display: block; width: 12rem; }
+.level strong { text-transform: capitalize; }
+.level-ends { display: flex; justify-content: space-between; font-size: 0.75rem; }
+.level-note { flex-basis: 100%; }
+.table-wrap {
+  position: relative;
+  border: 4px solid var(--accent);
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(2, 8, 23, 0.25);
+}
+.play-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  color: #fff;
+  font-size: 1.6rem;
+  font-weight: 800;
+  background: rgba(2, 8, 23, 0.55);
+}
 .game-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-bottom: 0.5rem; }
 .game canvas {
+  display: block;
   width: 100%;
   height: auto;
-  border-radius: 0.75rem;
   touch-action: none; /* dragging moves the paddle instead of scrolling the page */
 }
 
@@ -148,4 +187,99 @@ main > .resume-section:first-child { margin-top: 0; }
   html { scroll-behavior: auto; }
   .timeline-entry, .project { transition: none; }
   .timeline-entry:hover, .project:hover { transform: none; }
+}
+
+.game-note { padding: 0.75rem 1rem; border-left: 3px solid var(--accent-2); background: var(--surface); }
+.game-note .btn-link { padding: 0; vertical-align: baseline; color: var(--accent); }
+.insights h4 { font-size: 1rem; font-weight: 700; margin-top: 1.25rem; }
+.insights td:first-child { text-transform: capitalize; }
+.heatmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-bottom: 1rem; }
+.heatmap div { padding: 0.75rem; text-align: center; border: 1px solid var(--bs-border-color); border-radius: 0.5rem; }
+.heatmap strong { display: block; }
+
+.win-chance { margin: 0.75rem 0 0; }
+.win-chance svg { display: block; width: 100%; height: auto; }
+.win-chance .even { stroke: var(--bs-border-color); stroke-dasharray: 4 4; }
+.win-chance polyline { fill: none; stroke: var(--accent); stroke-width: 2; }
+.win-chance circle { fill: var(--accent); }
+.win-chance .hit-area { fill: transparent; }
+
+.signals { list-style: none; padding: 0; }
+.signals li { display: grid; grid-template-columns: 8rem 1fr 2.5rem; gap: 0 0.5rem; align-items: center; margin-bottom: 0.4rem; }
+.signals strong { text-align: right; }
+.signals small { grid-column: 2 / 4; }
+.signals .bar { height: 8px; background: var(--bs-secondary-bg); border-radius: 4px; }
+.signals .bar span { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+.method { margin-bottom: 1rem; }
+.share-choice { font-size: 0.8rem; color: var(--bs-secondary-color); }
+
+.analytics-panel { --bs-offcanvas-width: min(28rem, 100%); --bs-offcanvas-bg: var(--page); }
+@media (min-width: 992px) {
+  .game-layout { display: grid; grid-template-columns: minmax(0, 1fr) 24rem; gap: 2rem; align-items: start; }
+  /* Stays in view and scrolls on its own, below the sticky tabs. */
+  .analytics-panel {
+    position: sticky;
+    top: 4.5rem;
+    max-height: calc(100vh - 5.5rem);
+    overflow-y: auto;
+  }
+  .analytics-panel .offcanvas-body { flex-direction: column; padding-right: 0.25rem; }
+}
+.analytics-panel h3 { font-size: 1.25rem; font-weight: 800; margin: 0; }
+.scope { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+
+.metric-card {
+  background: var(--surface);
+  border: 1px solid var(--bs-border-color);
+  border-top: 3px solid var(--accent-2);
+  border-radius: 1rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 6px 20px rgba(2, 8, 23, 0.07);
+}
+.metric-card header { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
+.metric-card header h4 { margin: 0; }
+.metric-card header button {
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 0.15rem 0.75rem;
+  background: transparent;
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+.metric-card .face { animation: flip 0.35s ease-out; }
+.metric-card .headline { font-size: 1.5rem; font-weight: 800; color: var(--accent); margin-bottom: 0.25rem; }
+.metric-card .technique { font-weight: 700; }
+.metric-card dt { font-size: 0.8rem; text-transform: uppercase; color: var(--bs-secondary-color); }
+.metric-card code { font-size: 0.8rem; }
+@keyframes flip { from { transform: perspective(800px) rotateY(90deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .metric-card .face { animation: none; }
+}
+
+/* Stays put while the page scrolls: a corner pill on phones, clear of the table's middle,
+   and a tab on the right edge on wider screens. */
+.panel-tab {
+  position: fixed;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 20;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.6rem 1.1rem;
+  color: #fff;
+  font-weight: 700;
+  background: linear-gradient(120deg, #0369a1, #0f766e);
+  box-shadow: 0 6px 20px rgba(2, 8, 23, 0.3);
+}
+@media (min-width: 768px) {
+  .panel-tab {
+    right: 0;
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 0.75rem 0 0 0.75rem;
+    padding: 1.1rem 0.6rem;
+    writing-mode: vertical-rl;
+  }
 }
